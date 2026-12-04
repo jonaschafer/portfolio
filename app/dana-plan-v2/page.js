@@ -5,7 +5,7 @@ import { T } from '../../components/planStyle'
 
 export const metadata = {
   title: 'Jon Schafer · Back to 40',
-  description: 'Running back to 40 miles a week after jaw surgery, with rows and two lift days. Week by week.',
+  description: 'Running back to 40 miles a week after jaw surgery, with rows, lifts and the Sunday sesh. Week by week.',
 }
 
 export default function DanaPlanViewerPage() {

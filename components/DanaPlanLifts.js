@@ -27,7 +27,7 @@ function Phase({ phase, now }) {
           {phase.sessions.map((s) => (
             <div key={s.name}>
               <h3 className={`${social} text-[20px] md:text-[21px] leading-[1.2] tracking-[0.21px]`}>
-                {s.name} <span className="opacity-60">· {s.focus}, {s.day}s</span>
+                {s.name} <span className="opacity-60">· {s.focus}, {s.day.endsWith('s') ? s.day : `${s.day}s`}</span>
               </h3>
               <ol className="mt-[10px]">
                 {s.moves.map((m) => {

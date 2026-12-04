@@ -24,25 +24,15 @@ function buildStravaCopyText(dayData, pt) {
   return content.replace(/\*\*/g, '').trim()
 }
 
-// What the day holds, as chips: run, row, lift.
-function Meta({ day }) {
-  const { distance, vert } = getCanonicalRun(day)
-  const s = day.summary || {}
-  const items = [
-    distance && ['Run', [distance, vert].filter(Boolean).join(' · ')],
-    s.rowOneLine && ['Row', s.rowOneLine],
-    s.strengthOneLine && ['Lift', s.strengthOneLine.split(':')[0]],
-  ].filter(Boolean)
-  if (!items.length) return null
-  return (
-    <ul className="flex flex-wrap gap-[6px] mt-[10px]">
-      {items.map(([k, v]) => (
-        <li key={k} className={`${chip} opacity-80`}>
-          <span className="opacity-60">{k}</span> {v}
-        </li>
-      ))}
-    </ul>
-  )
+// The day's headline leads with mileage, so the week reads at a glance:
+// "6 mi + Sunday sesh", "4 mi + lift". Days without a run keep their title.
+function headline(day) {
+  const { distance } = getCanonicalRun(day)
+  const mi = distance && String(distance).match(/[\d.]+/)?.[0]
+  if (!mi) return day.title
+  const lift = day.summary?.strengthOneLine
+  const liftName = !lift ? '' : lift === 'Your pick' ? 'lift' : lift.split(':')[0]
+  return liftName ? `${mi} mi + ${liftName}` : `${mi} mi`
 }
 
 function CopyButton({ dayData, copiedDay, onCopy }) {
@@ -81,13 +71,12 @@ function DayRow({ dayData, dateLabel, isToday, pt, copiedDay, onCopy }) {
                 <span className="opacity-60">{dateLabel}</span>
                 {isToday && <span className={`${chip} -my-[3px]`} style={{ backgroundColor: T.ink, color: T.bg, borderColor: T.ink }}>Today</span>}
               </span>
-              <span className={`${social} block mt-[8px] text-[20px] md:text-[21px] leading-[1.2] tracking-[0.21px] ${isRest ? 'opacity-70' : ''}`}>{dayData.title}</span>
+              <span className={`${social} block mt-[8px] text-[20px] md:text-[21px] leading-[1.2] tracking-[0.21px] ${isRest ? 'opacity-70' : ''} tabular-nums`}>{headline(dayData)}</span>
             </span>
             <span aria-hidden className={`${social} md:hidden text-[20px] leading-none w-[20px] text-right`}>
               {open ? '–' : '+'}
             </span>
           </button>
-          <Meta day={dayData} />
           {content && (
             <div className="hidden md:block mt-[14px]">
               <CopyButton dayData={dayData} copiedDay={copiedDay} onCopy={onCopy} />
