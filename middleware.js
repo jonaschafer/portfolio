@@ -29,7 +29,7 @@ function mmaGate(request) {
 function orbitGate(req) {
   const { pathname } = req.nextUrl
   if (pathname.startsWith('/orbit/i/') || pathname.startsWith('/api/orbit/i/')) return NextResponse.next()
-  if (pathname === '/orbit/login' || pathname === '/api/orbit/login' || pathname === '/api/orbit/nudge') return NextResponse.next()
+  if (pathname === '/orbit/login' || pathname === '/api/orbit/login' || pathname === '/api/orbit/nudge' || pathname === '/api/orbit/sesh') return NextResponse.next()
   const pw = process.env.ORBIT_PASSWORD
   if (!pw && process.env.NODE_ENV !== 'production') return NextResponse.next()
   if (pw && req.cookies.get('orbit')?.value === pw) return NextResponse.next()

@@ -63,7 +63,7 @@ This file serves as persistent memory for Cursor AI across chat sessions. Update
   - Example: "Slow API response on mobile: Investigating caching strategy"
 
 ### Recent Changes
-- **2026-12-07:** Sunday sesh RSVP app lives in `gym-rsvp/` as its own Vercel project (`gym-rsvp`), served at `/sunday-sesh/rsvp` via a Vercel project route on `portfolio` (no code rewrite). Data: Supabase table `gym_rsvps`, written only via `gym_rsvp_submit()`. Do not delete the `gym-rsvp` Vercel project: the page goes down. /urls includes it through `SUB_APPS` in `lib/site-urls.js`; the standing rule to keep /urls current is in `CLAUDE.md`.
+- **2026-12-07:** Sunday sesh reminder: every Friday ~1-2pm PT a cron (`/api/orbit/sesh`, vercel.json) pushes to the Orbit ntfy topic with a link to `/orbit/sesh` (behind the Orbit password), which has copy-ready texts for the dad group, Duncan and Mickey (`lib/orbit/sesh.js`). Replaced a short-lived RSVP web app (gym-rsvp project, `gym_rsvps` table, both removed): texting is easier for everyone. Standing rule to keep /urls current is in `CLAUDE.md`.
 - 2026-02-15 - Nav: Work, Case Studies, Advising, Play, Email me (removed Vibes; 👋 → "Email me"). Advising page launched without pricing (commented out); added "See how this works in practice →" link to Case Studies. Case studies index with cursor-follow preview; first case study "Organizational Infrastructure" at `/case-studies/organizational-infrastructure`.
 - 2026-02-15 - V2 homepage (`/v2`): Carousel runs only after client mount (`mounted` state) so arrows and auto-advance work; no ru-dy baseline. Image quality: `quality={90}` on v2 and ProjectCarousel; Figma export + compression guide in `docs/figma-export-and-images.md`.
 - 2026-02-16 - Homepage is now the full-bleed carousel (formerly at `/v2`). Component lives in `components/HomeCarousel.js`; `app/page.js` renders it and exports metadata. Redirects: `/v2` and `/v2/` → `/`. Removed `app/v2/`. To change carousel images, edit `HOME_MEDIA` in `components/HomeCarousel.js`.
@@ -99,5 +99,5 @@ This file serves as persistent memory for Cursor AI across chat sessions. Update
 
 ---
 
-**Last Updated:** 2026-12-07 (Sunday sesh RSVP app, /urls rule in CLAUDE.md)
+**Last Updated:** 2026-12-07 (Sunday sesh Friday reminder, /urls rule in CLAUDE.md)
 **Maintained By:** [Your name/team]
