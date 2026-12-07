@@ -1,9 +1,10 @@
 # Sunday dad gym RSVP
 
-Lives at https://gym.jonschafer.com (Vercel project `gym-rsvp`, separate from the portfolio).
+Lives at https://jonschafer.com/sunday-sesh/rsvp (Vercel project `gym-rsvp`, separate from the portfolio).
+The portfolio Vercel project forwards `/sunday-sesh/rsvp/*` here with a project route (Vercel dashboard → portfolio → Routes), and this app uses `basePath: "/sunday-sesh/rsvp"`.
 
-- `/` RSVP page. Always targets the coming Sunday in Pacific time (today, if it's Sunday).
-- `/host` host view, protected by `HOST_PASSCODE`.
+- `/sunday-sesh/rsvp` RSVP page. Always targets the coming Sunday in Pacific time (today, if it's Sunday).
+- `/sunday-sesh/rsvp/host` host view, protected by `HOST_PASSCODE`.
 - Every reply sends a push to the private ntfy topic in `NTFY_TOPIC`.
 
 Storage: Supabase table `gym_rsvps`. Public read via RLS; writes only through the

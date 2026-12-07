@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { BASE } from '@/lib/paths';
 
 export default function RsvpForm({ initialWeek, initialRsvps }) {
   const [name, setName] = useState('');
@@ -18,7 +19,7 @@ export default function RsvpForm({ initialWeek, initialRsvps }) {
   useEffect(() => {
     const refresh = async () => {
       try {
-        const r = await fetch('/api/rsvp', { cache: 'no-store' });
+        const r = await fetch(`${BASE}/api/rsvp`, { cache: 'no-store' });
         const d = await r.json();
         if (d.week !== initialWeek) return window.location.reload(); // new week rolled over
         if (d.rsvps) setRsvps(d.rsvps);
@@ -36,7 +37,7 @@ export default function RsvpForm({ initialWeek, initialRsvps }) {
     if (!status) return setMsg({ err: true, text: 'Tap Yes or No.' });
     setBusy(true); setMsg(null);
     try {
-      const r = await fetch('/api/rsvp', {
+      const r = await fetch(`${BASE}/api/rsvp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, status, note }),

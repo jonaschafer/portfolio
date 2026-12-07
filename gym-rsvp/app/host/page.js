@@ -1,33 +1,16 @@
 import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { createHash, timingSafeEqual } from 'crypto';
+import { BASE } from '@/lib/paths';
+import { COOKIE, token, same } from './auth';
 import { listRsvps } from '@/lib/db';
 import { currentWeekDate, formatWeekDate } from '@/lib/week';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Host · Sunday dad gym', robots: { index: false } };
 
-const COOKIE = 'gym_host';
-const token = (s) => createHash('sha256').update(`gym-host:${s}`).digest('hex');
-const same = (a, b) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b));
-
 function isAuthed() {
   const pass = process.env.HOST_PASSCODE;
   const c = cookies().get(COOKIE)?.value;
   return Boolean(pass && c && same(c, token(pass)));
-}
-
-async function login(formData) {
-  'use server';
-  const pass = process.env.HOST_PASSCODE;
-  const tried = String(formData.get('passcode') || '').trim();
-  if (pass && same(token(tried), token(pass))) {
-    cookies().set(COOKIE, token(pass), {
-      httpOnly: true, secure: true, sameSite: 'lax', path: '/host', maxAge: 60 * 60 * 24 * 180,
-    });
-    redirect('/host');
-  }
-  redirect('/host?wrong=1');
 }
 
 export default async function Host({ searchParams }) {
@@ -36,7 +19,7 @@ export default async function Host({ searchParams }) {
       <>
         <p className="eyebrow">Host</p>
         <h1>Enter passcode</h1>
-        <form className="card" action={login}>
+        <form className="card" action={`${BASE}/host/login`} method="post">
           <div className="field">
             <label htmlFor="passcode">Passcode</label>
             <input id="passcode" name="passcode" type="password" autoFocus autoComplete="current-password" />
@@ -92,7 +75,7 @@ export default async function Host({ searchParams }) {
           ))}
         </ul>
       )}
-      <p className="hint" style={{ textAlign: 'left', marginTop: 20 }}><a href="/host">Refresh</a></p>
+      <p className="hint" style={{ textAlign: 'left', marginTop: 20 }}><a href={`${BASE}/host`}>Refresh</a></p>
     </>
   );
 }
