@@ -2,7 +2,7 @@ import SundaySesh from '../../components/SundaySesh'
 
 export const metadata = {
   title: 'Jon Schafer — Sunday sesh',
-  description: 'A weekly garage workout for one to six people: new formats, new movements, sized to whoever shows up.',
+  description: 'Hyrox prep for the garage: Sunday boards for the crew, weekday boards solo, built around compromised running and the eight race stations.',
 }
 
 export default function SundaySeshPage() {
