@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
-import { generate, boardText, sundayOf, isoDay, benchmarkFor, BENCH, FORMATS, SAVED_WODS, INSPO, daysTo } from '../lib/sesh/generate'
+import { generate, boardText, sundayOf, isoDay, benchmarkFor, BENCH, FORMATS, SAVED_WODS, INSPO, daysTo, isSolo } from '../lib/sesh/generate'
 import { GLOSSARY, BENCHMARKS, RACE, HYROX } from '../lib/sesh/data'
 
 // /sunday-sesh v2: Hyrox prep for the garage. Sunday boards run with the
@@ -192,7 +192,7 @@ export default function SundaySesh() {
     const qn = Number(q.get('n'))
     const qt = Number(q.get('t'))
     if (qn >= 1 && qn <= 8) setN(qn)
-    if ([30, 45, 60].includes(qt)) setMinutes(qt)
+    if ([20, 30, 40, 45, 60].includes(qt)) setMinutes(qt)
     else if (qm === 'weekday') setMinutes(30)
     setRoll(Number(q.get('r')) || 0)
     if (FORMATS[q.get('f')]) setFormat(q.get('f'))
@@ -217,9 +217,15 @@ export default function SundaySesh() {
     window.history.replaceState(null, '', `?${q}`)
   }, [day, mode, n, minutes, roll, format, ran, warm, finisher, pick])
 
+  // Solo boards (weekday, or Sunday alone) come from the plan: shorter, and
+  // only two formats make sense.
+  const solo = isSolo(mode, n)
+  const LENGTHS = solo ? [20, 30, 40] : [30, 45, 60]
+  const mins = LENGTHS.includes(minutes) ? minutes : solo ? 30 : 45
+  const fmt = solo ? (format === 'inspo' ? 'inspo' : 'mix') : format
   const sesh = useMemo(
-    () => (day ? generate({ date: day, mode, n, minutes, format, roll, warm, finisher, ran }) : null),
-    [day, mode, n, minutes, format, roll, warm, finisher, ran],
+    () => (day ? generate({ date: day, mode, n, minutes: mins, format: fmt, roll, warm, finisher, ran }) : null),
+    [day, mode, n, mins, fmt, roll, warm, finisher, ran],
   )
   const bench = day ? benchmarkFor(day) : null
   const shown = pick ? BENCH[pick] : bench
@@ -229,7 +235,7 @@ export default function SundaySesh() {
     setMode(m)
     setRoll(0)
     setDay(m === 'sunday' ? sundayOf() : today())
-    if (m === 'weekday' && minutes === 60) setMinutes(30)
+    if (m === 'weekday') setMinutes(30)
   }
   const shift = (k) => {
     const d = new Date(day)
@@ -245,8 +251,8 @@ export default function SundaySesh() {
     } catch {}
   }
 
-  const label = sesh ? (sesh.format === 'bench' ? 'Benchmark Sunday' : FORMATS[sesh.format].name) : ''
-  const what = sesh ? (sesh.format === 'bench' ? 'First Sunday of the month: this month\'s benchmark is the main block.' : FORMATS[sesh.format].what) : ''
+  const label = !sesh ? '' : sesh.format === 'solo' ? sesh.day.name : sesh.format === 'bench' ? 'Benchmark Sunday' : FORMATS[sesh.format].name
+  const what = !sesh ? '' : sesh.format === 'solo' ? sesh.day.what : sesh.format === 'bench' ? 'First Sunday of the month: this month\'s benchmark is the main block.' : FORMATS[sesh.format].what
   const wods = allWods ? SAVED_WODS : SAVED_WODS.slice(0, 6)
 
   return (
@@ -285,9 +291,9 @@ export default function SundaySesh() {
             )}
             <div>
               <p className="mb-[6px] opacity-70">Length</p>
-              <Seg label="Length" t={t} value={minutes} onChange={setMinutes} options={[[30, '30 min'], [45, '45 min'], [60, '60 min']]} />
+              <Seg label="Length" t={t} value={mins} onChange={setMinutes} options={LENGTHS.map((v) => [v, `${v} min`])} />
             </div>
-            {mode === 'sunday' && (
+            {mode === 'sunday' && !solo && (
               <div>
                 <p className="mb-[6px] opacity-70">Legs already ran</p>
                 <Seg label="Legs already ran" t={t} value={ran} onChange={setRan} options={[[true, 'Yes'], [false, 'No']]} />
@@ -298,7 +304,7 @@ export default function SundaySesh() {
               <Seg label="Warmup" t={t} value={warm} onChange={setWarm} options={[[true, 'On'], [false, 'Off']]} />
             </div>
             <div>
-              <p className="mb-[6px] opacity-70">Finisher</p>
+              <p className="mb-[6px] opacity-70">{solo ? 'Engine' : 'Finisher'}</p>
               <Seg label="Finisher" t={t} value={finisher} onChange={setFinisher} options={[[true, 'On'], [false, 'Off']]} />
             </div>
             <div>
@@ -307,9 +313,9 @@ export default function SundaySesh() {
                 loose
                 label="Format"
                 t={t}
-                value={format}
+                value={fmt}
                 onChange={(v) => { setFormat(v); setRoll(0) }}
-                options={[['mix', 'Mix'], ...Object.entries(FORMATS).map(([k, v]) => [k, v.name])]}
+                options={solo ? [['mix', 'The plan'], ['inspo', 'From the saves']] : [['mix', 'Mix'], ...Object.entries(FORMATS).map(([k, v]) => [k, v.name])]}
               />
             </div>
             <div className="flex gap-[8px]">
@@ -328,21 +334,21 @@ export default function SundaySesh() {
               <span className="opacity-70 tabular-nums whitespace-nowrap">~{sesh.total} min</span>
             </div>
             <p className="-mt-[12px] md:-mt-[16px] mb-[24px] md:mb-[32px] max-w-[640px]">
-              <span className={`${nichrome} italic`}>{label}{format === 'mix' && sesh.format !== 'bench' ? ' this week' : ''}: </span>
+              <span className={`${nichrome} italic`}>{label}{format === 'mix' && !['bench', 'solo'].includes(sesh.format) ? ' this week' : ''}: </span>
               {what}{' '}
-              {mode === 'weekday'
-                ? 'Weekday board: no runs, the door stays down. Rows, slams and band ski pulls stand in.'
+              {solo
+                ? 'Solo, door down, no runs. Right leg first, every time.'
                 : ran
                   ? 'Legs already ran this morning, so runs stay at 400m. Lunges and jumps stay in the mix.'
                   : ''}
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[40px] md:gap-y-[56px]">
               {sesh.blocks.map((b) => (
-                <Block key={`${b.key}-${roll}-${n}-${minutes}-${format}-${mode}-${ran}-${warm}-${finisher}-${isoDay(day)}`} b={b} t={t} />
+                <Block key={`${b.key}-${roll}-${n}-${mins}-${fmt}-${mode}-${ran}-${warm}-${finisher}-${isoDay(day)}`} b={b} t={t} />
               ))}
             </ul>
             <p className="mt-[32px] opacity-70 max-w-[640px]">
-              Tap an underlined move for a cue.{mode === 'sunday' ? ' Non-runners bike about 3× the run distance.' : ''}
+              Tap an underlined move for a cue.{solo ? '' : ' Non-runners bike about 3× the run distance.'}
             </p>
           </section>
         )}
