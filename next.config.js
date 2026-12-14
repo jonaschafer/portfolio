@@ -22,6 +22,7 @@ const nextConfig = {
       // carscout was briefly a write-up; the card now opens the tool snapshot.
       { source: '/play/carscout', destination: '/play/prototypes/carscout', permanent: false },
       { source: '/play/earthquake-kit', destination: '/play/prototypes/earthquake-kit', permanent: false },
+      { source: '/play/backyard', destination: '/play/prototypes/backyard', permanent: false },
       // Work is the homepage now; project pages were folded into it.
       { source: '/work', destination: '/', permanent: false },
       { source: '/work/:slug', destination: '/', permanent: false },

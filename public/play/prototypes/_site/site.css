@@ -94,3 +94,18 @@ footer { color:var(--muted); }
 .check label, .bullets, .body p, .sub, .have, .callout, ol.steps li, .src, .opt p, .working .bullets, .rules ul { font-size:18px !important; line-height:1.35; }
 .tbl { font-size:17px; }
 .stats .note, .note { font-size:16px !important; line-height:1.3; }
+
+/* carscout's own sheet hard-codes 11-15px sizes. Bring them up to the same scale as the
+   other prototypes: body 18, secondary 16-17, labels 14-15. Selectors are carscout's. */
+.grid table, .rubric, .qtable table, .kv, .issues li, .dpanel p, .tipbox { font-size:17px !important; line-height:1.35 !important; }
+.grid .c-car .s, .recalls, #guideTable .pr, .rubric td.cam, .rubric td.y, .star { font-size:16px !important; }
+.grid thead th, .rubric-g th, #guideTable thead th, #guideTable .rubric-g th, .qtable thead th, .rail h4,
+.kv dt, .issues li .k::before, .pri, .chip, .ref, .chipbtn, .btn, .filters select, .filters input[type=search],
+.qform input, .check textarea, #refresh::after, .pager .gap, .qtable .x, #guideTable .pn, .dpanel p.lbl, p.lbl {
+  font-size:15px !important; font-family:var(--sans) !important; font-variation-settings:normal !important; letter-spacing:0.15px !important; }
+.grid td::before, #guideTable td:not(.sum)::before, .qtable td::before { font-size:14px !important; font-family:var(--sans) !important; font-variation-settings:normal !important; }
+.dpanel h3 { font-size:23px !important; }
+.score { font-size:32px !important; }
+.tip { font-size:11px !important; }
+svg.bars text { font-family:var(--sans) !important; font-variation-settings:normal !important; font-size:12px !important; }
+.chip, .ref, .chipbtn, .btn { padding:5px 8px 4px !important; }
