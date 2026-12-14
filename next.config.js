@@ -36,6 +36,11 @@ const nextConfig = {
   // (cheap 304s when nothing changed) instead of holding a copy for an hour.
   async headers() {
     return [
+      // ':path*' skips folders that start with an underscore, so the shared sheet needs its own rule.
+      {
+        source: '/play/prototypes/_site/:file',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
       {
         source: '/play/prototypes/:path*',
         headers: [
