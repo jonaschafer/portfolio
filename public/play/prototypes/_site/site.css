@@ -1,0 +1,96 @@
+/* Site register for standalone /play prototypes.
+   Load LAST, after the page's own <style>. The pages were built on the document
+   register's tokens (--paper, --ink, --mark, --sans, --mono); this sheet re-points
+   those tokens at the site's White theme (lib/themes.js) and swaps the type to
+   Nichrome + Social Condensed, so one file restyles every prototype.
+   Spec: docs/site.md. Theme is fixed to White (#FFFFFF / #2E2E2E / #FF000F). */
+
+@font-face { font-family:'Nichrome'; src:url('/fonts/trial/MDNichromeTest-Regular.otf') format('opentype'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Nichrome'; src:url('/fonts/trial/MDNichromeTest-Ultra.otf') format('opentype'); font-weight:900; font-display:swap; }
+@font-face { font-family:'Nichrome'; src:url('/fonts/trial/MDNichromeTest-RegularOblique.otf') format('opentype'); font-weight:400; font-style:italic; font-display:swap; }
+@font-face { font-family:'Social Condensed'; src:url('/fonts/trial/ABCSocialCondensed-Regular-Trial.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face { font-family:'Haas Grot Disp'; src:url('/fonts/HaasGrotDisp-55Roman.otf') format('opentype'); font-weight:400; font-display:swap; }
+
+/* Same specificity as the page's :root blocks and later in the cascade, so this
+   wins in light and dark alike. The site has no dark mode. */
+:root, :root:root {
+  --bg:#FFFFFF; --red:#FF000F;
+  --paper:#FFFFFF; --sheet:#FFFFFF; --thead:#FFFFFF;
+  --ink:#2E2E2E; --ink-2:#2E2E2E; --muted:#2E2E2Eb3; --faint:#2E2E2E80;
+  --rule:#2E2E2E40; --hair:#2E2E2E1f; --band:#2E2E2E0a;
+  --mark:#FF000F; --mark-ink:#FFFFFF;
+  --invert-bg:#FF000F; --invert-ink:#FFFFFF;
+  --statement:'Nichrome', 'Haas Grot Disp', sans-serif;
+  --shout:'Nichrome', 'Arial Black', sans-serif;
+  --sans:'Social Condensed', 'Haas Grot Disp', sans-serif;
+  --mono:'Social Condensed', 'Haas Grot Disp', sans-serif;
+  --gutter:26px; --bar:64px;
+  color-scheme:light;
+}
+@media (max-width: 640px) { :root, :root:root { --gutter:20px; --bar:56px; } }
+
+html body { background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:18px; line-height:1.4; letter-spacing:0.17px; font-synthesis:none; }
+::selection { background:var(--red); color:#fff; }
+b, strong, th[scope=row], .tbl tr.total th, .tbl tr.total td { font-family:var(--statement); font-weight:400 !important; letter-spacing:0.1px; }
+.wrap { max-width:none; }
+
+/* Labels: the site has no mono. Social Condensed at small size, no caps. */
+.lbl, .prog, .pri, .ev, .chipbtn, .btn, .reset, h3 .gn, .tbl thead th, .subnav a, .bar .name {
+  font-family:var(--sans) !important; font-variation-settings:normal !important; letter-spacing:0.15px !important; }
+.lbl { font-size:15px; line-height:1.3; }
+
+/* Nav: name in Nichrome, links in Social Condensed, hairline under, like the site nav. */
+.bar { background:var(--bg); border-bottom:1px solid var(--rule); }
+.bar .name { font-family:var(--statement) !important; font-size:19px !important; font-weight:400 !important; }
+.subnav a { font-size:18px !important; color:var(--ink) !important; opacity:0.7; padding:8px 8px 7px; border-radius:2px; background:none !important; }
+.subnav a[aria-current="true"], .subnav a[aria-current="page"] { opacity:1; text-decoration:underline; text-underline-offset:0.2em; }
+@media (hover:hover) and (pointer:fine) { .subnav a:hover { opacity:1; background:var(--red) !important; color:#fff !important; } }
+
+/* Type: Ultra shouts (titles, section heads, big numbers), Regular states (ledes, claims). */
+h1 { font-family:var(--shout); font-weight:900; letter-spacing:0.01em; line-height:0.84; font-size:clamp(56px, 10vw, 150px); max-width:none; }
+h2 { font-family:var(--shout); font-weight:900; letter-spacing:0.012em; line-height:0.95; font-size:clamp(30px, 3.6vw, 48px); }
+h3, .dpanel h3 { font-family:var(--sans); font-weight:400; letter-spacing:0.21px; font-size:23px; line-height:1.2; }
+.lede, .claim, .dpanel .claim { font-family:var(--statement); font-weight:400; letter-spacing:0.2px; line-height:1.2; color:var(--ink); }
+.lede { font-size:clamp(22px, 2.4vw, 32px); max-width:28em; }
+.claim { font-size:clamp(22px, 2.2vw, 30px); }
+.stat, .score { font-family:var(--shout) !important; font-weight:900 !important; letter-spacing:0.01em !important; font-variation-settings:normal !important; }
+.stat { font-size:clamp(38px, 4.6vw, 64px) !important; line-height:0.9 !important; }
+.sub, .body p, .bullets, .note, .have, .callout { color:var(--ink); }
+
+/* The one accent. The highlighter bars become red type; fills become red with white. */
+mark, .stat.hot, .score.hot { background:none !important; color:var(--red) !important; }
+.callout { border-left-color:var(--red); }
+.prog.done { background:var(--red); color:#fff; }
+
+/* Rules, not boxes: hairlines at 25% ink. The section-opening rule stays full ink. */
+section.blk { border-top-color:var(--ink); }
+.tbl thead th, .grid thead th { border-bottom-color:var(--ink); }
+
+/* Chips and buttons: 4px radius, ink outline, press scale, red on hover. */
+.btn, .chipbtn, .reset, .pri, .ev { border-radius:4px !important; }
+.pri, .ev { font-size:13px !important; padding:3px 7px 2px !important; border-color:var(--ink) !important; color:var(--ink) !important; opacity:0.8; }
+.pri.now { background:var(--ink); color:#fff !important; opacity:1; }
+.reset { font-size:16px !important; border-color:var(--ink) !important; color:var(--ink) !important; padding:7px 10px !important; }
+button:active, .btn:active, .reset:active { transform:scale(0.97); }
+@media (hover:hover) and (pointer:fine) {
+  .reset:hover { background:var(--red); border-color:var(--red) !important; color:#fff !important; }
+  main a:not(.btn):not(.chipbtn):not(.ref):hover { background:var(--red); color:#fff; text-decoration-color:transparent; border-radius:2px; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+}
+a { text-decoration-skip-ink:none; text-underline-position:from-font; transition:background-color 120ms ease-out, color 120ms ease-out; }
+
+/* Checkboxes: ink outline, red when done. */
+input[type=checkbox] { border-color:var(--ink); border-radius:3px; }
+input[type=checkbox]:checked { background:var(--red); border-color:var(--red); }
+input[type=checkbox]:checked::after { border-color:#fff; }
+input[type=checkbox]:focus-visible { outline-color:var(--ink); }
+
+/* The inverted rules block becomes the site's red/white pair. */
+.rules, .working { background:var(--red); color:#fff; border-radius:4px; }
+.rules .lbl, .working .lbl { opacity:0.85; }
+
+footer { color:var(--muted); }
+
+/* Social Condensed sets narrow, so the document register's 15-16px body reads small. */
+.check label, .bullets, .body p, .sub, .have, .callout, ol.steps li, .src, .opt p, .working .bullets, .rules ul { font-size:18px !important; line-height:1.35; }
+.tbl { font-size:17px; }
+.stats .note, .note { font-size:16px !important; line-height:1.3; }
