@@ -8,6 +8,16 @@ export const metadata = {
 
 const projects = [
   {
+    id: 'earthquake-kit',
+    name: 'Earthquake kit',
+    description:
+      'Our family plan for the big Portland quake, rebuilt from a 2016 folder and a pile of UpNote lists. A car kit for walking home when the bridges are out, a home kit for 4 of us for 2 weeks without water or power, a garage grab bin, a shopping list and one refresh a year. Check things off as you pack; it remembers.',
+    date: '2026.12.14',
+    type: 'HTML/CSS',
+    tags: ['HTML/CSS', 'Claude'],
+    path: '/play/prototypes/earthquake-kit',
+  },
+  {
     id: 'backgammon',
     name: 'Backgammon',
     description:

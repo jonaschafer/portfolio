@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquake kit</title>
+<meta name="description" content="Our family earthquake plan for Portland: a car kit to walk home, a home kit for two weeks without water or power, a garage grab bin, a shopping list and a once-a-year refresh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root {
+  --paper:#F2F3EF; --sheet:#FAFAF8; --ink:#131516; --ink-2:#33373A; --muted:#5E6468; --faint:#8A9094;
+  --rule:#CDD2CA; --hair:#E1E4DE; --mark:#F2DC45; --mark-ink:#131516;
+  --invert-bg:#131516; --invert-ink:#F2F3EF;
+  --sans:'Geist', ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono:'Martian Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --gutter:24px; --bar:52px; --ease-out:cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper:#0F1110; --sheet:#151816; --ink:#E6E9E4; --ink-2:#C5CAC3; --muted:#979E98; --faint:#6C736D;
+    --rule:#2C312D; --hair:#1F2320; --mark:#E2CE45; --mark-ink:#0F1110;
+    --invert-bg:#E6E9E4; --invert-ink:#0F1110;
+  }
+}
+@media (max-width: 640px) { :root { --gutter:16px; } }
+* { box-sizing:border-box; }
+html { scroll-padding-top:calc(var(--bar) + 20px); scroll-behavior:smooth; }
+body { margin:0; font-family:var(--sans); font-size:17px; line-height:1.6; background:var(--paper); color:var(--ink); -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1240px; margin:0 auto; padding:0 var(--gutter); }
+.lbl { font:400 11.5px/1.45 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); margin:0; }
+a { color:inherit; text-underline-offset:0.18em; text-decoration-thickness:1px; }
+
+.bar { position:sticky; top:0; z-index:10; height:var(--bar); background:var(--paper); border-bottom:1px solid var(--ink); }
+.bar .wrap { height:100%; display:flex; align-items:center; gap:18px; }
+.bar .name { font:500 13px/1 var(--mono); font-variation-settings:'wdth' 87.5; text-decoration:none; white-space:nowrap; }
+.subnav { display:flex; gap:2px; overflow-x:auto; scrollbar-width:none; }
+.subnav::-webkit-scrollbar { display:none; }
+.subnav a { font:400 12px/1 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); text-decoration:none; padding:8px 9px 7px; border-radius:2px; white-space:nowrap; }
+@media (hover:hover) and (pointer:fine) { .subnav a:hover { color:var(--ink); } }
+@media (max-width: 640px) { .bar .name { display:none; } .subnav { margin-left:-9px; } .subnav a { padding-inline:7px; } }
+
+header.top { padding:72px 0 0; }
+h1 { font-size:clamp(48px, 8vw, 100px); line-height:0.92; letter-spacing:-0.05em; font-weight:500; margin:14px 0 0; max-width:11em; }
+.lede { font-size:19px; line-height:1.55; color:var(--ink-2); max-width:36em; margin:28px 0 0; }
+.stats { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:24px; margin-top:56px; border-top:1px solid var(--ink); padding-top:18px; }
+.stat { font:300 clamp(34px, 3.8vw, 50px)/0.95 var(--mono); letter-spacing:-0.06em; width:max-content; margin-top:10px; }
+.stat.hot { background:linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 90%, transparent 90%); }
+.stats .note { margin-top:10px; font-size:14px; line-height:1.45; color:var(--ink-2); max-width:17em; }
+@media (max-width: 760px) { .stats { grid-template-columns:repeat(2, minmax(0,1fr)); row-gap:32px; } }
+
+section.blk { margin-top:96px; border-top:1px solid var(--ink); padding-top:20px; }
+.hd { display:flex; justify-content:space-between; align-items:baseline; gap:16px; }
+.prog { font:400 11.5px/1 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.prog.done { color:var(--mark-ink); background:var(--mark); padding:4px 5px 3px; border-radius:2px; }
+h2 { font-size:clamp(30px, 3.4vw, 42px); line-height:1.08; letter-spacing:-0.035em; font-weight:500; margin:10px 0 0; }
+h3 { font-size:19px; line-height:1.28; letter-spacing:-0.015em; font-weight:600; margin:36px 0 0; }
+h3 .gn { font:400 11.5px/1 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); margin-left:8px; letter-spacing:0; }
+.sub { color:var(--ink-2); max-width:38em; margin:12px 0 0; }
+
+.rules { background:var(--invert-bg); color:var(--invert-ink); padding:32px clamp(22px, 5vw, 56px) 34px; margin-top:56px; border-radius:2px; }
+.rules .lbl { color:inherit; opacity:0.7; }
+.rules ul { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px 40px; font-size:15.5px; }
+.rules li { position:relative; padding-left:26px; }
+.rules li::before { content:''; position:absolute; left:2px; top:0.8em; width:12px; border-top:1px solid currentColor; }
+@media (max-width: 760px) { .rules ul { grid-template-columns:minmax(0,1fr); } }
+
+.check { list-style:none; margin:12px 0 0; padding:0; columns:2; column-gap:48px; max-width:1000px; }
+@media (max-width: 760px) { .check { columns:1; } }
+.check li { break-inside:avoid; border-top:1px solid var(--hair); }
+.check label { display:grid; grid-template-columns:28px 1fr; align-items:start; padding:10px 0; cursor:pointer; font-size:15.5px; line-height:1.45; color:var(--ink-2); }
+.check span { transition:color 160ms var(--ease-out); }
+input[type=checkbox] { appearance:none; -webkit-appearance:none; width:16px; height:16px; margin:3px 0 0; border:1px solid var(--ink); border-radius:2px; background:transparent; cursor:pointer; display:grid; place-items:center; transition:background 140ms var(--ease-out), transform 140ms var(--ease-out); }
+input[type=checkbox]:active { transform:scale(0.9); }
+input[type=checkbox]:checked { background:var(--ink); }
+input[type=checkbox]:checked::after { content:''; width:8px; height:4px; border-left:1.5px solid var(--paper); border-bottom:1.5px solid var(--paper); transform:translateY(-1px) rotate(-45deg); }
+input[type=checkbox]:focus-visible { outline:2px solid var(--mark); outline-offset:2px; }
+.check input:checked + span { color:var(--faint); text-decoration:line-through; text-decoration-thickness:1px; }
+
+.tbl { width:100%; border-collapse:collapse; margin-top:18px; font-size:14.5px; line-height:1.45; }
+.tbl thead th { font:400 11.5px/1.2 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); text-align:left; padding:0 16px 8px 0; border-bottom:1px solid var(--ink); }
+.tbl th, .tbl td { text-align:left; vertical-align:top; padding:10px 16px 10px 0; border-bottom:1px solid var(--hair); }
+.tbl th[scope=row] { font-weight:500; color:var(--ink); width:38%; }
+.tbl td { color:var(--ink-2); }
+.tbl td.ck { width:28px; padding-right:12px; }
+.tbl td.num, .tbl thead th.num { text-align:right; padding-right:0; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--ink); }
+.tbl tr.bought th, .tbl tr.bought td:not(.ck) { color:var(--faint); text-decoration:line-through; text-decoration-thickness:1px; }
+.pri { font:400 10.5px/1 var(--mono); font-variation-settings:'wdth' 87.5; padding:4px 5px 3px; border:1px solid var(--rule); border-radius:2px; color:var(--muted); }
+.pri.now { border-color:var(--ink); color:var(--ink); }
+.tbl tr.total td { border-top:1px solid var(--ink); border-bottom:0; font-weight:600; color:var(--ink); }
+@media (max-width: 640px) {
+  .tbl thead { display:none; }
+  .tbl tr { display:grid; grid-template-columns:28px repeat(3, minmax(0,1fr)); gap:6px 12px; padding:12px 0; border-bottom:1px solid var(--hair); }
+  .tbl th, .tbl td { border:0; padding:0; }
+  .tbl td.ck { grid-row:span 2; }
+  .tbl th[scope=row] { grid-column:2 / -1; width:auto; }
+  .tbl td.num { text-align:left; }
+  .tbl td[data-l]::before { content:attr(data-l); display:block; font:11px/1.5 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); }
+  .tbl tr.total { display:flex; justify-content:space-between; }
+}
+.have { color:var(--ink-2); font-size:15px; max-width:44em; margin:20px 0 0; }
+
+.reset { font:400 11.5px/1 var(--mono); font-variation-settings:'wdth' 87.5; color:var(--muted); background:none; border:1px solid var(--rule); border-radius:2px; padding:8px 10px 7px; cursor:pointer; }
+@media (hover:hover) and (pointer:fine) { .reset:hover { color:var(--ink); border-color:var(--ink); } }
+footer { padding:72px 0 80px; color:var(--faint); display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+@media print { .bar, .reset { display:none; } body { background:#fff; } section.blk { margin-top:40px; } }
+</style>
+</head>
+<body>
+
+<nav class="bar">
+  <div class="wrap">
+    <a class="name" href="/play">Earthquake kit</a>
+    <div class="subnav">
+      <a href="#plan">Family plan</a>
+      <a href="#car">Car kit</a>
+      <a href="#home">Home</a>
+      <a href="#grab">Grab bin</a>
+      <a href="#shop">Shopping</a>
+      <a href="#refresh">Refresh</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<header class="top" id="top">
+  <p class="lbl">Family plan · Portland, OR · Nov 2026</p>
+  <h1>Earthquake kit</h1>
+  <p class="lede">Three kits, one plan, one refresh a year. The car kit gets us home on foot when bridges and roads are out. The home kit keeps 4 of us going for 2 weeks without tap water or power. The grab bin is for when the house isn't safe to stay in. Check things off as you go; it remembers on this device.</p>
+  <div class="stats">
+    <div><p class="lbl">Shelter in place</p><div class="stat">2 wks</div><p class="note">For 4 people, no tap water or power.</p></div>
+    <div><p class="lbl">Water target</p><div class="stat hot">56 gal</div><p class="note">1 gallon a person a day. The water heater covers 40 to 50 if it's strapped.</p></div>
+    <div><p class="lbl">To buy now</p><div class="stat">$535</div><p class="note">Plus about $300 for later. Approximate, from memory.</p></div>
+    <div><p class="lbl">Next refresh</p><div class="stat">Nov 6</div><p class="note">2027, the weekend the clocks fall back. About an hour.</p></div>
+  </div>
+</header>
+
+<div class="rules">
+  <p class="lbl">Rules that keep this from turning into a hobby</p>
+  <ul>
+    <li>Car kit only holds things rated 5+ years or that never expire. Car heat kills food, meds and alkaline batteries.</li>
+    <li>Home kit leans on what we already own: pantry, gas grill, camping gear, tent trailer.</li>
+    <li>Clif bars live at home, not in the car.</li>
+    <li>Everything gets checked once a year on one date. Nothing else to remember.</li>
+  </ul>
+</div>
+
+<section class="blk" id="plan">
+  <div class="hd"><p class="lbl">01</p><span class="prog" data-for="plan"></span></div>
+  <h2>Family plan</h2>
+  <p class="sub">This part is free and matters most. The 2016 version picked Clinton City Park and Carol, so confirm both still hold.</p>
+  <ul class="check" data-sec="plan"><li><label><input type="checkbox" data-k="plan-0"><span>Meeting spot if we can't get home: Clinton City Park (still right?)</span></label></li><li><label><input type="checkbox" data-k="plan-1"><span>Backup meeting spot if the neighborhood is blocked</span></label></li><li><label><input type="checkbox" data-k="plan-2"><span>Out-of-state contact everyone texts: Carol (confirm number is current). Texts get through when calls don't.</span></label></li><li><label><input type="checkbox" data-k="plan-3"><span>Number written on a card in each kit and each kid's backpack</span></label></li><li><label><input type="checkbox" data-k="plan-4"><span>Kids' school emergency pickup list includes a neighbor or friend, not just us</span></label></li><li><label><input type="checkbox" data-k="plan-5"><span>Know where the gas shutoff is, and keep a wrench next to it. Only shut it off if we smell gas.</span></label></li><li><label><input type="checkbox" data-k="plan-6"><span>Know where the main water shutoff and the water heater inlet valve are</span></label></li><li><label><input type="checkbox" data-k="plan-7"><span>Water heater strapped to the wall</span></label></li><li><label><input type="checkbox" data-k="plan-8"><span>Walk-home route from each of our usual spots (work, school, gym) sketched on the paper map</span></label></li><li><label><input type="checkbox" data-k="plan-9"><span>Phones: emergency alerts on, and a group thread ready to go</span></label></li></ul>
+</section>
+
+<section class="blk" id="car">
+  <div class="hd"><p class="lbl">02</p><span class="prog" data-for="car"></span></div>
+  <h2>Car kit, x2: Subaru and van</h2>
+  <p class="sub">Same kit in both cars, packed in one small backpack so whoever's driving can walk away with it. Quantities are per car, sized for 4.</p>
+  <h3>Walk home</h3><ul class="check" data-sec="car0"><li><label><input type="checkbox" data-k="car0-0"><span>Small backpack (the kit lives in it)</span></label></li><li><label><input type="checkbox" data-k="car0-1"><span>Old sneakers that fit each driver</span></label></li><li><label><input type="checkbox" data-k="car0-2"><span>Wool socks, 2 pairs</span></label></li><li><label><input type="checkbox" data-k="car0-3"><span>Warm layer (fleece or puffy)</span></label></li><li><label><input type="checkbox" data-k="car0-4"><span>Rain shell or poncho x4 (have some for Subaru)</span></label></li><li><label><input type="checkbox" data-k="car0-5"><span>Beanie and work gloves (have one set)</span></label></li><li><label><input type="checkbox" data-k="car0-6"><span>Paper Portland map with walk-home routes marked</span></label></li><li><label><input type="checkbox" data-k="car0-7"><span>$100 in small bills</span></label></li><li><label><input type="checkbox" data-k="car0-8"><span>Card with the out-of-state contact and meeting spot</span></label></li></ul><h3>Water and food</h3><ul class="check" data-sec="car1"><li><label><input type="checkbox" data-k="car1-0"><span>Emergency water pouches, 5-year (one 64-pouch box split across both cars)</span></label></li><li><label><input type="checkbox" data-k="car1-1"><span>Sawyer Squeeze filter</span></label></li><li><label><input type="checkbox" data-k="car1-2"><span>Datrex or SOS 3600-cal bars x2</span></label></li></ul><h3>Light, power, warmth</h3><ul class="check" data-sec="car2"><li><label><input type="checkbox" data-k="car2-0"><span>Headlamp + lithium AAs (red light + Petzl already in the Cars note)</span></label></li><li><label><input type="checkbox" data-k="car2-1"><span>Phone cable that fits the jump starter's USB port</span></label></li><li><label><input type="checkbox" data-k="car2-2"><span>Foil blankets x4 (have for Subaru)</span></label></li><li><label><input type="checkbox" data-k="car2-3"><span>Hand warmers x4</span></label></li><li><label><input type="checkbox" data-k="car2-4"><span>Waterproof matches</span></label></li><li><label><input type="checkbox" data-k="car2-5"><span>Safety whistle</span></label></li></ul><h3>Health</h3><ul class="check" data-sec="car3"><li><label><input type="checkbox" data-k="car3-0"><span>N95 masks x4</span></label></li><li><label><input type="checkbox" data-k="car3-1"><span>Small first aid pouch (see First aid list in UpNote)</span></label></li><li><label><input type="checkbox" data-k="car3-2"><span>3 days of anyone's daily meds, kids' Benadryl, pepto tabs</span></label></li></ul><h3>Car issues <span class="gn">mostly have</span></h3><ul class="check" data-sec="car4"><li><label><input type="checkbox" data-k="car4-0"><span>Jumper cables (have)</span></label></li><li><label><input type="checkbox" data-k="car4-1"><span>Portable jump starter (have one; buy one for the second car)</span></label></li><li><label><input type="checkbox" data-k="car4-2"><span>Scissor jack and tire wrench (check both cars)</span></label></li><li><label><input type="checkbox" data-k="car4-3"><span>Tire gauge</span></label></li><li><label><input type="checkbox" data-k="car4-4"><span>Emergency beacons or flares</span></label></li><li><label><input type="checkbox" data-k="car4-5"><span>Gerber multitool, duct tape</span></label></li><li><label><input type="checkbox" data-k="car4-6"><span>Car escape tool (seatbelt cutter + window breaker), kept in the door pocket</span></label></li><li><label><input type="checkbox" data-k="car4-7"><span>Small fire extinguisher</span></label></li><li><label><input type="checkbox" data-k="car4-8"><span>Survival book (have)</span></label></li></ul>
+</section>
+
+<section class="blk" id="home">
+  <div class="hd"><p class="lbl">03</p><span class="prog" data-for="home"></span></div>
+  <h2>Home: shelter in place</h2>
+  <p class="sub">Target is 2 weeks for 4 people. Water is 1 gallon per person per day, so 56 gallons. The water heater covers 40 to 50 of that if it's strapped and intact.</p>
+  <h3>Water</h3><ul class="check" data-sec="home0"><li><label><input type="checkbox" data-k="home0-0"><span>Fill tubs and every pot right after the shaking stops, before pressure drops</span></label></li><li><label><input type="checkbox" data-k="home0-1"><span>Reliance Aqua-Tainers x4 (7 gal each, 28 gal), filled from the tap</span></label></li><li><label><input type="checkbox" data-k="home0-2"><span>Know how to drain the water heater: close the inlet, open a hot tap, then the drain valve</span></label></li><li><label><input type="checkbox" data-k="home0-3"><span>Toilet tanks (not bowls) count as backup water</span></label></li><li><label><input type="checkbox" data-k="home0-4"><span>Aquamira tablets or unscented bleach to treat stored water</span></label></li><li><label><input type="checkbox" data-k="home0-5"><span>A gravity filter or a second Sawyer for the house</span></label></li></ul><h3>Sanitation <span class="gn">the one nobody preps</span></h3><ul class="check" data-sec="home1"><li><label><input type="checkbox" data-k="home1-0"><span>Two 5-gallon buckets with a snap-on toilet seat lid</span></label></li><li><label><input type="checkbox" data-k="home1-1"><span>Heavy contractor bags, one box</span></label></li><li><label><input type="checkbox" data-k="home1-2"><span>Kitty litter or sawdust, one bag</span></label></li><li><label><input type="checkbox" data-k="home1-3"><span>Unscented bleach, 1 gallon</span></label></li><li><label><input type="checkbox" data-k="home1-4"><span>Hand sanitizer, wet wipes, toilet paper</span></label></li><li><label><input type="checkbox" data-k="home1-5"><span>Nitrile gloves</span></label></li></ul><h3>Food and cooking <span class="gn">mostly have</span></h3><ul class="check" data-sec="home2"><li><label><input type="checkbox" data-k="home2-0"><span>Keep the fridge closed. It holds ~4 hours, the freezer ~48 hours full.</span></label></li><li><label><input type="checkbox" data-k="home2-1"><span>Eat in order: fridge, freezer, pantry</span></label></li><li><label><input type="checkbox" data-k="home2-2"><span>Pantry stays about 2 weeks deep in stuff we already eat (rotate normally)</span></label></li><li><label><input type="checkbox" data-k="home2-3"><span>Clif bars, one box at home</span></label></li><li><label><input type="checkbox" data-k="home2-4"><span>Manual can opener</span></label></li><li><label><input type="checkbox" data-k="home2-5"><span>Gas grill + a full spare propane tank</span></label></li><li><label><input type="checkbox" data-k="home2-6"><span>Camp stove and fuel from the camping gear</span></label></li></ul><h3>Light, power, info</h3><ul class="check" data-sec="home3"><li><label><input type="checkbox" data-k="home3-0"><span>Headlamps for everyone, plus a lantern</span></label></li><li><label><input type="checkbox" data-k="home3-1"><span>Crank radio (on the Bugout bag list)</span></label></li><li><label><input type="checkbox" data-k="home3-2"><span>Solar charger and a charged battery bank</span></label></li><li><label><input type="checkbox" data-k="home3-3"><span>Lithium AAs, one pack</span></label></li></ul><h3>Warmth and shelter</h3><ul class="check" data-sec="home4"><li><label><input type="checkbox" data-k="home4-0"><span>Sleeping bags and tent from the camping gear (tent trailer if the house is unsafe)</span></label></li><li><label><input type="checkbox" data-k="home4-1"><span>Tarp and duct tape for broken windows</span></label></li><li><label><input type="checkbox" data-k="home4-2"><span>Sturdy shoes and a flashlight by each bed (broken glass is the #1 injury)</span></label></li></ul>
+</section>
+
+<section class="blk" id="grab">
+  <div class="hd"><p class="lbl">04</p><span class="prog" data-for="grab"></span></div>
+  <h2>Garage grab bin</h2>
+  <p class="sub">One labeled tote by the garage door, for when the house isn't safe and we're camping in the yard or leaving. It points to stuff that already lives in the garage, so it's mostly a list taped to the lid.</p>
+  <ul class="check" data-sec="grab"><li><label><input type="checkbox" data-k="grab-0"><span>Lidded tote, labeled, with this list taped inside</span></label></li><li><label><input type="checkbox" data-k="grab-1"><span>Full first aid kit, with kids' doses written on a card</span></label></li><li><label><input type="checkbox" data-k="grab-2"><span>Crank radio</span></label></li><li><label><input type="checkbox" data-k="grab-3"><span>Headlamps x4 + lantern</span></label></li><li><label><input type="checkbox" data-k="grab-4"><span>3 days of food for 4: Clif bars, a few Datrex bars, peanut butter, tuna packets</span></label></li><li><label><input type="checkbox" data-k="grab-5"><span>Water: 2 Aqua-Tainers stay next to the bin</span></label></li><li><label><input type="checkbox" data-k="grab-6"><span>Copies of IDs, insurance, passports and the house deed in a zip bag (or on a USB stick)</span></label></li><li><label><input type="checkbox" data-k="grab-7"><span>$200 in small bills</span></label></li><li><label><input type="checkbox" data-k="grab-8"><span>Change of clothes and sturdy shoes for each of us</span></label></li><li><label><input type="checkbox" data-k="grab-9"><span>N95 masks x8</span></label></li><li><label><input type="checkbox" data-k="grab-10"><span>Work gloves x2, crowbar, wrench for the gas shutoff</span></label></li><li><label><input type="checkbox" data-k="grab-11"><span>Phone chargers and a battery bank</span></label></li><li><label><input type="checkbox" data-k="grab-12"><span>Tarp, paracord, duct tape</span></label></li><li><label><input type="checkbox" data-k="grab-13"><span>Pointer: tent, sleeping bags, camp stove are on the camping shelf</span></label></li></ul>
+</section>
+
+<section class="blk" id="shop">
+  <div class="hd"><p class="lbl">05</p><span class="prog" data-for="shop"></span></div>
+  <h2>Shopping list</h2>
+  <p class="sub">About $535 for the "now" items and $300 more for "later." Prices are approximate, from memory, not checked against stores. Cash for the kits (~$400) isn't counted.</p>
+  <table class="tbl" data-sec="shop">
+    <thead><tr><th></th><th>Item</th><th>Qty</th><th>Goes in</th><th>Priority</th><th class="num">Approx</th></tr></thead>
+    <tbody><tr data-k="shop-0"><td class="ck"><input type="checkbox" data-k="shop-0" aria-label="Bought: Emergency water pouches, 5-yr, 64-pack"></td><th scope="row">Emergency water pouches, 5-yr, 64-pack</th><td data-l="Qty">1</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$35</td></tr><tr data-k="shop-1"><td class="ck"><input type="checkbox" data-k="shop-1" aria-label="Bought: Sawyer Mini filter"></td><th scope="row">Sawyer Mini filter</th><td data-l="Qty">2</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$45</td></tr><tr data-k="shop-2"><td class="ck"><input type="checkbox" data-k="shop-2" aria-label="Bought: Sawyer Squeeze filter"></td><th scope="row">Sawyer Squeeze filter</th><td data-l="Qty">1</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$40</td></tr><tr data-k="shop-3"><td class="ck"><input type="checkbox" data-k="shop-3" aria-label="Bought: Datrex or SOS 3600-cal bars"></td><th scope="row">Datrex or SOS 3600-cal bars</th><td data-l="Qty">6</td><td data-l="Goes in">Cars + bin</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$60</td></tr><tr data-k="shop-4"><td class="ck"><input type="checkbox" data-k="shop-4" aria-label="Bought: Headlamp (Petzl Tikkina or similar)"></td><th scope="row">Headlamp (Petzl Tikkina or similar)</th><td data-l="Qty">2</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$50</td></tr><tr data-k="shop-5"><td class="ck"><input type="checkbox" data-k="shop-5" aria-label="Bought: Lithium AA batteries, 12-pack"></td><th scope="row">Lithium AA batteries, 12-pack</th><td data-l="Qty">1</td><td data-l="Goes in">Cars + home</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$25</td></tr><tr data-k="shop-6"><td class="ck"><input type="checkbox" data-k="shop-6" aria-label="Bought: N95 masks, 20-pack"></td><th scope="row">N95 masks, 20-pack</th><td data-l="Qty">1</td><td data-l="Goes in">Cars + bin</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$20</td></tr><tr data-k="shop-7"><td class="ck"><input type="checkbox" data-k="shop-7" aria-label="Bought: Hand warmers, 10-pack"></td><th scope="row">Hand warmers, 10-pack</th><td data-l="Qty">1</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$15</td></tr><tr data-k="shop-8"><td class="ck"><input type="checkbox" data-k="shop-8" aria-label="Bought: Paper Portland map"></td><th scope="row">Paper Portland map</th><td data-l="Qty">2</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$20</td></tr><tr data-k="shop-9"><td class="ck"><input type="checkbox" data-k="shop-9" aria-label="Bought: Reliance Aqua-Tainer, 7 gal"></td><th scope="row">Reliance Aqua-Tainer, 7 gal</th><td data-l="Qty">4</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$100</td></tr><tr data-k="shop-10"><td class="ck"><input type="checkbox" data-k="shop-10" aria-label="Bought: Aquamira tablets"></td><th scope="row">Aquamira tablets</th><td data-l="Qty">1</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$15</td></tr><tr data-k="shop-11"><td class="ck"><input type="checkbox" data-k="shop-11" aria-label="Bought: 5-gal buckets + toilet seat lid"></td><th scope="row">5-gal buckets + toilet seat lid</th><td data-l="Qty">2 + 1</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$35</td></tr><tr data-k="shop-12"><td class="ck"><input type="checkbox" data-k="shop-12" aria-label="Bought: Contractor bags, kitty litter, bleach"></td><th scope="row">Contractor bags, kitty litter, bleach</th><td data-l="Qty">1 each</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$35</td></tr><tr data-k="shop-13"><td class="ck"><input type="checkbox" data-k="shop-13" aria-label="Bought: Crank radio"></td><th scope="row">Crank radio</th><td data-l="Qty">1</td><td data-l="Goes in">Bin</td><td data-l="Priority"><span class="pri now">Now</span></td><td class="num" data-l="Approx">$40</td></tr><tr data-k="shop-14"><td class="ck"><input type="checkbox" data-k="shop-14" aria-label="Bought: Portable jump starter"></td><th scope="row">Portable jump starter</th><td data-l="Qty">1</td><td data-l="Goes in">Second car</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$80</td></tr><tr data-k="shop-15"><td class="ck"><input type="checkbox" data-k="shop-15" aria-label="Bought: Small fire extinguisher"></td><th scope="row">Small fire extinguisher</th><td data-l="Qty">2</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$50</td></tr><tr data-k="shop-16"><td class="ck"><input type="checkbox" data-k="shop-16" aria-label="Bought: Small backpack (or reuse an old one)"></td><th scope="row">Small backpack (or reuse an old one)</th><td data-l="Qty">2</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$50</td></tr><tr data-k="shop-17"><td class="ck"><input type="checkbox" data-k="shop-17" aria-label="Bought: Car escape tool, 2-pack"></td><th scope="row">Car escape tool, 2-pack</th><td data-l="Qty">1</td><td data-l="Goes in">Both cars</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$15</td></tr><tr data-k="shop-18"><td class="ck"><input type="checkbox" data-k="shop-18" aria-label="Bought: Water heater strap kit (if not strapped)"></td><th scope="row">Water heater strap kit (if not strapped)</th><td data-l="Qty">1</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$30</td></tr><tr data-k="shop-19"><td class="ck"><input type="checkbox" data-k="shop-19" aria-label="Bought: Lidded tote"></td><th scope="row">Lidded tote</th><td data-l="Qty">1</td><td data-l="Goes in">Bin</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$20</td></tr><tr data-k="shop-20"><td class="ck"><input type="checkbox" data-k="shop-20" aria-label="Bought: Spare propane tank, filled"></td><th scope="row">Spare propane tank, filled</th><td data-l="Qty">1</td><td data-l="Goes in">Home</td><td data-l="Priority"><span class="pri later">Later</span></td><td class="num" data-l="Approx">$55</td></tr></tbody>
+  </table>
+  <p class="have"><b>Already have:</b> jumper cables, one jump starter, survival books, foil blankets and ponchos (Subaru), one set of gloves and a beanie, gas grill, camping gear, headlamps at home.</p>
+</section>
+
+<section class="blk" id="refresh">
+  <div class="hd"><p class="lbl">06</p><span class="prog" data-for="refresh"></span></div>
+  <h2>Annual refresh</h2>
+  <p class="sub">Once a year, on the weekend the clocks fall back. Next one is Nov 6, 2027. Takes about an hour.</p>
+  <ul class="check" data-sec="refresh"><li><label><input type="checkbox" data-k="refresh-0"><span>Refill the Aqua-Tainers from the tap</span></label></li><li><label><input type="checkbox" data-k="refresh-1"><span>Swap any car meds and kids' doses (they cook in the heat)</span></label></li><li><label><input type="checkbox" data-k="refresh-2"><span>Move last year's Clif bars to the pantry and buy a fresh box</span></label></li><li><label><input type="checkbox" data-k="refresh-3"><span>Check expiration dates on water pouches and Datrex bars (5-year items, replace around 2031)</span></label></li><li><label><input type="checkbox" data-k="refresh-4"><span>Charge the jump starters, battery banks and solar charger</span></label></li><li><label><input type="checkbox" data-k="refresh-5"><span>Test headlamps and the crank radio</span></label></li><li><label><input type="checkbox" data-k="refresh-6"><span>Try on the car sneakers and layers, since kids outgrow things</span></label></li><li><label><input type="checkbox" data-k="refresh-7"><span>Re-read the family plan with everyone, and update phone numbers</span></label></li><li><label><input type="checkbox" data-k="refresh-8"><span>Check the propane tank and camp stove fuel</span></label></li></ul>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p class="lbl">Sources: my UpNote notes (Start here, Bugout bag, Cars, First aid, Earthquake home) and the 2016 earthquake kit folder.</p>
+  <button class="reset" type="button">Clear checkmarks</button>
+</footer>
+
+<script>
+(() => {
+  const KEY = 'earthquake-kit:v1';
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const boxes = [...document.querySelectorAll('input[data-k]')];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const paint = () => {
+    document.querySelectorAll('tr[data-k]').forEach(tr => tr.classList.toggle('bought', !!state[tr.dataset.k]));
+    document.querySelectorAll('.prog').forEach(p => {
+      const sec = document.getElementById(p.dataset.for);
+      const bs = [...sec.querySelectorAll('input[data-k]')];
+      const n = bs.filter(b => b.checked).length;
+      p.textContent = n + ' / ' + bs.length;
+      p.classList.toggle('done', n === bs.length);
+    });
+  };
+  boxes.forEach(b => {
+    b.checked = !!state[b.dataset.k];
+    b.addEventListener('change', () => { if (b.checked) state[b.dataset.k] = 1; else delete state[b.dataset.k]; save(); paint(); });
+  });
+  document.querySelector('.reset').addEventListener('click', () => {
+    if (!confirm('Clear every checkmark on this page?')) return;
+    state = {}; save(); boxes.forEach(b => b.checked = false); paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
