@@ -149,7 +149,7 @@ function Block({ b, t }) {
 
 function Wod({ w, t }) {
   return (
-    <div className="border-t pt-[14px]" style={{ borderColor: `${t.ink}40` }}>
+    <div id={w.code ? `save-${w.code}` : undefined} className="border-t pt-[14px] scroll-mt-[24px]" style={{ borderColor: `${t.ink}40` }}>
       {w.thumb && (
         <a href={w.url} target="_blank" rel="noopener noreferrer">
           <img src={w.thumb} alt="" className="mb-[10px] w-[96px] h-[128px] object-cover" loading="lazy" />
@@ -194,7 +194,10 @@ export default function SundaySesh() {
 
   // Instagram saves shared from the phone (see lib/sesh/ingest.js).
   useEffect(() => {
-    const f = new URLSearchParams(window.location.search).get('saves')
+    const q = new URLSearchParams(window.location.search)
+    const f = q.get('saves')
+    const code = q.get('save')
+    if (code) setAllWods(true)
     if (['insta', 'mine', 'done'].includes(f)) setSaveFilter(f)
     fetch('/api/sesh/saves')
       .then((r) => r.json())
@@ -205,6 +208,7 @@ export default function SundaySesh() {
             title: s.wod.title,
             lines: [s.wod.format, ...s.wod.lines].filter(Boolean),
             url: s.url,
+            code: s.url.split('/').filter(Boolean).pop(),
             thumb: s.thumb,
             source: `Insta${s.author ? ` @${s.author}` : ''}`,
             insta: true,
@@ -212,6 +216,9 @@ export default function SundaySesh() {
           })),
         )
         setLive(rows.length)
+        // From an ntfy push: jump to the save that just landed.
+        const target = (code && `save-${code}`) || (f && 'saves')
+        if (target) setTimeout(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth' }), 400)
       })
       .catch(() => {})
   }, [])
@@ -429,7 +436,7 @@ export default function SundaySesh() {
           </section>
         )}
 
-        <section className="px-[20px] md:px-[26px] pb-[80px] md:pb-[120px]">
+        <section id="saves" className="px-[20px] md:px-[26px] pb-[80px] md:pb-[120px] scroll-mt-[24px]">
           <h2 className={`${ultra} text-[26px] md:text-[30px] leading-none tracking-[0.3px] mb-[12px]`}>The saves</h2>
           <p className="mb-[24px] md:mb-[32px] max-w-[640px] opacity-80">
             Where the ideas come from: WODs from my log and a Hyrox class, plus the Instagram posts I&apos;ve saved. &ldquo;From the saves&rdquo; deals one of these as the main block.
