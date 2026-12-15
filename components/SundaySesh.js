@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
-import { generate, boardText, sundayOf, isoDay, benchmarkFor, BENCH, FORMATS, SAVED_WODS, INSPO, daysTo, isSolo } from '../lib/sesh/generate'
+import { generate, boardText, sundayOf, isoDay, benchmarkFor, BENCH, FORMATS, SAVED_WODS, INSPO, addLiveSaves, daysTo, isSolo } from '../lib/sesh/generate'
 import { GLOSSARY, BENCHMARKS, RACE, HYROX } from '../lib/sesh/data'
 
 // /sunday-sesh v2: Hyrox prep for the garage. Sunday boards run with the
@@ -150,6 +150,11 @@ function Block({ b, t }) {
 function Wod({ w, t }) {
   return (
     <div className="border-t pt-[14px]" style={{ borderColor: `${t.ink}40` }}>
+      {w.thumb && (
+        <a href={w.url} target="_blank" rel="noopener noreferrer">
+          <img src={w.thumb} alt="" className="mb-[10px] w-[96px] h-[128px] object-cover" loading="lazy" />
+        </a>
+      )}
       <p className={`${ultra} text-[18px] md:text-[20px] leading-[1.1]`}>{w.title}</p>
       <ul className="mt-[8px] leading-[1.3]">
         {w.lines.map((l, i) => (
@@ -158,6 +163,7 @@ function Wod({ w, t }) {
       </ul>
       <p className="mt-[8px] opacity-70 text-[15px]">
         {w.source}
+        {w.done && ' · done ✓'}
         {w.url && (
           <>
             {' · '}
@@ -183,6 +189,32 @@ export default function SundaySesh() {
   const [copied, setCopied] = useState(false)
   const [pick, setPick] = useState(null)
   const [allWods, setAllWods] = useState(false)
+  const [saveFilter, setSaveFilter] = useState('all')
+  const [live, setLive] = useState(0)
+
+  // Instagram saves shared from the phone (see lib/sesh/ingest.js).
+  useEffect(() => {
+    const f = new URLSearchParams(window.location.search).get('saves')
+    if (['insta', 'mine', 'done'].includes(f)) setSaveFilter(f)
+    fetch('/api/sesh/saves')
+      .then((r) => r.json())
+      .then((rows) => {
+        addLiveSaves(
+          rows.map((s) => ({
+            id: s.id,
+            title: s.wod.title,
+            lines: [s.wod.format, ...s.wod.lines].filter(Boolean),
+            url: s.url,
+            thumb: s.thumb,
+            source: `Insta${s.author ? ` @${s.author}` : ''}`,
+            insta: true,
+            done: Boolean(s.done_at),
+          })),
+        )
+        setLive(rows.length)
+      })
+      .catch(() => {})
+  }, [])
 
   // ?m=&n=&t=&d=&f=&r=&ran=&w=&fin=&b=
   useEffect(() => {
@@ -225,7 +257,7 @@ export default function SundaySesh() {
   const fmt = solo ? (format === 'inspo' ? 'inspo' : 'mix') : format
   const sesh = useMemo(
     () => (day ? generate({ date: day, mode, n, minutes: mins, format: fmt, roll, warm, finisher, ran }) : null),
-    [day, mode, n, mins, fmt, roll, warm, finisher, ran],
+    [day, mode, n, mins, fmt, roll, warm, finisher, ran, live],
   )
   const bench = day ? benchmarkFor(day) : null
   const shown = pick ? BENCH[pick] : bench
@@ -253,7 +285,9 @@ export default function SundaySesh() {
 
   const label = !sesh ? '' : sesh.format === 'solo' ? sesh.day.name : sesh.format === 'bench' ? 'Benchmark Sunday' : FORMATS[sesh.format].name
   const what = !sesh ? '' : sesh.format === 'solo' ? sesh.day.what : sesh.format === 'bench' ? 'First Sunday of the month: this month\'s benchmark is the main block.' : FORMATS[sesh.format].what
-  const wods = allWods ? SAVED_WODS : SAVED_WODS.slice(0, 6)
+  const FILTERS = { all: () => true, insta: (w) => w.insta, mine: (w) => !w.insta, done: (w) => w.done || w.logged }
+  const filtered = SAVED_WODS.filter(FILTERS[saveFilter])
+  const wods = allWods ? filtered : filtered.slice(0, 6)
 
   return (
     <main style={{ backgroundColor: t.bg, color: t.ink, visibility: ready ? 'visible' : 'hidden' }}>
@@ -400,14 +434,20 @@ export default function SundaySesh() {
           <p className="mb-[24px] md:mb-[32px] max-w-[640px] opacity-80">
             Where the ideas come from: WODs from my log and a Hyrox class, plus the Instagram posts I&apos;ve saved. &ldquo;From the saves&rdquo; deals one of these as the main block.
           </p>
+          <div className="flex flex-wrap gap-[8px] mb-[24px]">
+            {[['all', 'All'], ['insta', 'Insta'], ['mine', 'Mine'], ['done', 'Done']].map(([k, l]) => (
+              <Btn key={k} t={t} solid={saveFilter === k} onClick={() => setSaveFilter(k)}>{l}</Btn>
+            ))}
+          </div>
+          {!wods.length && <p className="opacity-70">Nothing here yet.</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[24px] max-w-[1340px]">
             {wods.map((w) => (
               <Wod key={w.id} w={w} t={t} />
             ))}
           </div>
-          {SAVED_WODS.length > 6 && (
+          {filtered.length > 6 && (
             <div className="mt-[24px]">
-              <Btn t={t} onClick={() => setAllWods(!allWods)}>{allWods ? 'Show fewer' : `All ${SAVED_WODS.length} WODs`}</Btn>
+              <Btn t={t} onClick={() => setAllWods(!allWods)}>{allWods ? 'Show fewer' : `All ${filtered.length} WODs`}</Btn>
             </div>
           )}
           <div className="mt-[48px] grid grid-cols-1 md:grid-cols-2 gap-x-[48px] gap-y-[32px] max-w-[1100px]">

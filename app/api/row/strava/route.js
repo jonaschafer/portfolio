@@ -13,6 +13,8 @@
 import { waitUntil } from '@vercel/functions'
 import { syncActivity } from '../../../../lib/row/sync'
 import { deleteWorkout } from '../../../../lib/row/store'
+import { fetchActivity, STRENGTH_TYPES } from '../../../../lib/row/strava'
+import { matchDone } from '../../../../lib/sesh/ingest'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -36,5 +38,14 @@ export async function POST(request) {
       ? deleteWorkout(e.object_id)
       : syncActivity(e.object_id).then((r) => console.log('[row] synced', JSON.stringify(r)))
   waitUntil(work.catch((err) => console.error('[row] webhook', e.object_id, err)))
+
+  // Strength sessions can tick off a /sunday-sesh save.
+  if (e.aspect_type !== 'delete') {
+    waitUntil(
+      fetchActivity(e.object_id)
+        .then((a) => (a && STRENGTH_TYPES.includes(a.sport_type) ? matchDone(a) : null))
+        .catch((err) => console.error('[sesh] done match', e.object_id, err)),
+    )
+  }
   return Response.json({ ok: true })
 }
