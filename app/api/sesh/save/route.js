@@ -14,7 +14,7 @@ export async function POST(request) {
     return Response.json({ ok: false, message: 'Wrong key.' }, { status: 401 })
   }
   try {
-    return Response.json(await ingest(body.url))
+    return Response.json(await ingest(body.url, { quiet: Boolean(body.quiet), retag: Boolean(body.retag) }))
   } catch (e) {
     console.error('[sesh] save', e)
     return Response.json({ ok: false, message: `Something broke: ${e.message}` }, { status: 500 })

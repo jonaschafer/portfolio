@@ -164,6 +164,7 @@ function Wod({ w, t }) {
       <p className="mt-[8px] opacity-70 text-[15px]">
         {w.source}
         {w.done && ' · done ✓'}
+        {w.tags?.length > 0 && ` · ${w.tags.join(', ')}`}
         {w.url && (
           <>
             {' · '}
@@ -190,6 +191,7 @@ export default function SundaySesh() {
   const [pick, setPick] = useState(null)
   const [allWods, setAllWods] = useState(false)
   const [saveFilter, setSaveFilter] = useState('all')
+  const [tag, setTag] = useState(null)
   const [live, setLive] = useState(0)
 
   // Instagram saves shared from the phone (see lib/sesh/ingest.js).
@@ -199,6 +201,7 @@ export default function SundaySesh() {
     const code = q.get('save')
     if (code) setAllWods(true)
     if (['insta', 'mine', 'done'].includes(f)) setSaveFilter(f)
+    if (q.get('tag')) setTag(q.get('tag'))
     fetch('/api/sesh/saves')
       .then((r) => r.json())
       .then((rows) => {
@@ -212,6 +215,7 @@ export default function SundaySesh() {
             thumb: s.thumb,
             source: `Insta${s.author ? ` @${s.author}` : ''}`,
             insta: true,
+            tags: s.wod.tags || [],
             done: Boolean(s.done_at),
           })),
         )
@@ -293,7 +297,11 @@ export default function SundaySesh() {
   const label = !sesh ? '' : sesh.format === 'solo' ? sesh.day.name : sesh.format === 'bench' ? 'Benchmark Sunday' : FORMATS[sesh.format].name
   const what = !sesh ? '' : sesh.format === 'solo' ? sesh.day.what : sesh.format === 'bench' ? 'First Sunday of the month: this month\'s benchmark is the main block.' : FORMATS[sesh.format].what
   const FILTERS = { all: () => true, insta: (w) => w.insta, mine: (w) => !w.insta, done: (w) => w.done || w.logged }
-  const filtered = SAVED_WODS.filter(FILTERS[saveFilter])
+  const tagCount = {}
+  for (const w of SAVED_WODS) for (const g of w.tags || []) tagCount[g] = (tagCount[g] || 0) + 1
+  const tagList = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a])
+  const liveUrls = new Set(SAVED_WODS.filter((w) => w.insta).map((w) => w.url))
+  const filtered = SAVED_WODS.filter(FILTERS[saveFilter]).filter((w) => !tag || (w.tags || []).includes(tag))
   const wods = allWods ? filtered : filtered.slice(0, 6)
 
   return (
@@ -446,6 +454,15 @@ export default function SundaySesh() {
               <Btn key={k} t={t} solid={saveFilter === k} onClick={() => setSaveFilter(k)}>{l}</Btn>
             ))}
           </div>
+          {tagList.length > 0 && (
+            <div className="flex flex-wrap gap-[8px] mb-[24px] -mt-[12px]">
+              {tagList.map((g) => (
+                <Btn key={g} t={t} solid={tag === g} onClick={() => setTag(tag === g ? null : g)}>
+                  {g} {tagCount[g]}
+                </Btn>
+              ))}
+            </div>
+          )}
           {!wods.length && <p className="opacity-70">Nothing here yet.</p>}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[24px] max-w-[1340px]">
             {wods.map((w) => (
@@ -461,7 +478,7 @@ export default function SundaySesh() {
             <div>
               <p className={`${nichrome} italic text-[18px] md:text-[19px]`}>Saved sessions + station ideas</p>
               <ul className="mt-[8px]">
-                {INSPO.saves.map((x) => (
+                {INSPO.saves.filter((x) => !liveUrls.has(x.url)).map((x) => (
                   <li key={x.url} className="border-t py-[8px]" style={{ borderColor: `${t.ink}40` }}>
                     <PostLink url={x.url} t={t}>{x.label}</PostLink>
                     {x.kind === 'stations' && <span className="opacity-70"> · stations</span>}
