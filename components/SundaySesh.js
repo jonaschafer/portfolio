@@ -5,9 +5,8 @@ import Link from 'next/link'
 import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
-import { generate, boardText, sundayOf, isoDay, FORMATS, daysTo, isSolo } from '../lib/sesh/generate'
-import { RACE } from '../lib/sesh/data'
-import { social, nichrome, ultra, Seg, Btn, Block, SeshNav, useLiveSaves } from './sesh/ui'
+import { generate, boardText, sundayOf, isoDay, FORMATS, isSolo } from '../lib/sesh/generate'
+import { social, nichrome, ultra, Seg, Btn, Block, SeshHead, useLiveSaves } from './sesh/ui'
 
 // /sunday-sesh: today's board. Sundays open on the crew board (stations, ab
 // circuit), every other day on my solo plan. Everything I rarely touch sits
@@ -20,7 +19,8 @@ const today = () => {
   const d = new Date()
   return new Date(d.getFullYear(), d.getMonth(), d.getDate())
 }
-const CREW_FORMAT = 'rotation'
+// Mix: a different shape each reroll, from the rotation and the crew-able saves.
+const CREW_FORMAT = 'mix'
 
 export default function SundaySesh() {
   const { theme: t, ready } = useRandomTheme()
@@ -85,7 +85,6 @@ export default function SundaySesh() {
     () => (day ? generate({ date: day, mode, n, minutes: mins, format: fmt, roll, warm, finisher, ran }) : null),
     [day, mode, n, mins, fmt, roll, warm, finisher, ran, live],
   )
-  const toRace = daysTo(RACE.date)
 
   const switchMode = (m) => {
     setMode(m)
@@ -120,37 +119,18 @@ export default function SundaySesh() {
     <main style={{ backgroundColor: t.bg, color: t.ink, visibility: ready ? 'visible' : 'hidden' }}>
       <Navigation backgroundColor={t.bg} textColor={t.ink} />
 
-      <section className="px-[20px] md:px-[26px] pt-[32px] md:pt-[100px] pb-[32px] md:pb-[48px]">
-        <h1 className={`${nichrome} text-[24px] md:text-[40px] desktop:text-[54px] leading-[1.15] tracking-[0.2px] max-w-[1340px]`}>
-          Sunday sesh, Hyrox prep. Stations with the crew on Sundays, my own plan on weekdays, right leg first.{' '}
-          {toRace > 0 ? `${toRace} days to ${RACE.name}.` : ''} 🏁
-        </h1>
-      </section>
-
       <div className={`${social} text-[16px] md:text-[17px] leading-[1.3] tracking-[0.17px]`}>
-        <section className="px-[20px] md:px-[26px] pb-[32px] md:pb-[40px]">
-          <SeshNav here="/sunday-sesh" t={t} />
-        </section>
+        <SeshHead here="/sunday-sesh" t={t}>
+          <Seg label="Board" t={t} value={mode} onChange={switchMode} options={[['sunday', 'Sunday crew'], ['weekday', 'Me']]} />
+          {mode === 'sunday' && <Seg label="Headcount" t={t} value={n} onChange={setN} options={[1, 2, 3, 4, 5, 6, 7, 8].map((v) => [v, v])} />}
+          <Btn t={t} onClick={() => setRoll(roll + 1)}>Reroll 🎲</Btn>
+          <Btn t={t} solid onClick={copy}>{copied ? 'Copied' : 'Copy board'}</Btn>
+          <Btn t={t} solid={tweak} onClick={() => setTweak(!tweak)}>Tweak</Btn>
+        </SeshHead>
 
-        <section className="px-[20px] md:px-[26px] pb-[40px] md:pb-[56px]">
-          <div className="flex flex-wrap items-end gap-x-[28px] gap-y-[18px]">
-            <Field name="Board">
-              <Seg label="Board" t={t} value={mode} onChange={switchMode} options={[['sunday', 'Sunday crew'], ['weekday', 'Me']]} />
-            </Field>
-            {mode === 'sunday' && (
-              <Field name="How many of us">
-                <Seg label="Headcount" t={t} value={n} onChange={setN} options={[1, 2, 3, 4, 5, 6, 7, 8].map((v) => [v, v])} />
-              </Field>
-            )}
-            <div className="flex flex-wrap gap-[8px]">
-              <Btn t={t} onClick={() => setRoll(roll + 1)}>Reroll 🎲</Btn>
-              <Btn t={t} solid onClick={copy}>{copied ? 'Copied' : 'Copy board'}</Btn>
-              <Btn t={t} solid={tweak} onClick={() => setTweak(!tweak)}>Tweak</Btn>
-            </div>
-          </div>
-
+        <section className={`px-[20px] md:px-[26px] ${tweak ? 'pb-[40px] md:pb-[56px]' : ''}`}>
           {tweak && (
-            <div className="mt-[24px] pt-[20px] border-t flex flex-wrap items-end gap-x-[28px] gap-y-[18px]" style={{ borderColor: `${t.ink}40` }}>
+            <div className="flex flex-wrap items-end gap-x-[28px] gap-y-[18px]" style={{ borderColor: `${t.ink}40` }}>
               <Field name={mode === 'sunday' ? 'Sunday' : 'Day'}>
                 <div className="flex items-center gap-[6px]">
                   <Btn t={t} onClick={() => shift(-1)}>‹</Btn>

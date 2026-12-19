@@ -5,7 +5,7 @@ import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
 import { SAVED_WODS, INSPO } from '../lib/sesh/generate'
-import { social, nichrome, ultra, Btn, Wod, PostLink, SeshNav, useLiveSaves } from './sesh/ui'
+import { social, nichrome, ultra, Btn, Wod, PostLink, SeshHead, SeshSearch, useLiveSaves } from './sesh/ui'
 
 // /sunday-sesh/saves: the library. Instagram saves shared from the phone
 // (lib/sesh/ingest.js) grouped by what they train, plus my logged WODs and the
@@ -28,6 +28,7 @@ export default function SeshSaves() {
   const [fit, setFit] = useState('all')
   const [tag, setTag] = useState(null)
   const [open, setOpen] = useState({})
+  const [q, setQ] = useState('')
 
   // From an ntfy push: open the save's group and jump to it.
   useEffect(() => {
@@ -43,7 +44,10 @@ export default function SeshSaves() {
   }, [live])
 
   const FIT = { all: () => true, crew: (w) => w.fit !== 'solo', solo: (w) => w.fit === 'solo', done: (w) => w.done || w.logged }
-  const pool = SAVED_WODS.filter(FIT[fit]).filter((w) => !tag || (w.tags || []).includes(tag))
+  // Search matches the title, any line, a tag, a move or the account.
+  const needle = q.trim().toLowerCase()
+  const found = (w) => !needle || [w.title, w.source, ...w.lines, ...(w.tags || []), ...(w.moves || [])].some((v) => v && v.toLowerCase().includes(needle))
+  const pool = SAVED_WODS.filter(FIT[fit]).filter((w) => !tag || (w.tags || []).includes(tag)).filter(found)
   const tagCount = {}
   for (const w of SAVED_WODS) for (const g of w.tags || []) tagCount[g] = (tagCount[g] || 0) + 1
   const tagList = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a])
@@ -52,30 +56,21 @@ export default function SeshSaves() {
   const sections = [...GROUPS, ['mine', 'Logged + Hyrox class', 'Sessions we did, from my log and a Hyrox class.', []]]
     .map(([id, name, note]) => ({ id, name, note, wods: pool.filter((w) => groupOf(w) === id) }))
     .filter((s) => s.wods.length)
-  const insta = SAVED_WODS.filter((w) => w.insta).length
 
   return (
     <main style={{ backgroundColor: t.bg, color: t.ink, visibility: ready ? 'visible' : 'hidden' }}>
       <Navigation backgroundColor={t.bg} textColor={t.ink} />
 
-      <section className="px-[20px] md:px-[26px] pt-[32px] md:pt-[100px] pb-[32px] md:pb-[48px]">
-        <h1 className={`${nichrome} text-[24px] md:text-[40px] desktop:text-[54px] leading-[1.15] tracking-[0.2px] max-w-[1340px]`}>
-          The saves. {insta ? `${insta} workouts` : 'Workouts'} I&apos;ve shared from Instagram, sorted by what they train, plus the ones we&apos;ve logged. Source material for Tuesday, Thursday and Sunday.
-        </h1>
-      </section>
-
       <div className={`${social} text-[16px] md:text-[17px] leading-[1.3] tracking-[0.17px]`}>
-        <section className="px-[20px] md:px-[26px] pb-[32px] md:pb-[40px]">
-          <SeshNav here="/sunday-sesh/saves" t={t} />
-        </section>
+        <SeshHead here="/sunday-sesh/saves" t={t}>
+          <SeshSearch value={q} onChange={setQ} t={t} placeholder="Search saves" />
+          {[['all', 'All'], ['crew', 'Crew-able'], ['solo', 'Solo only'], ['done', 'Done']].map(([k, l]) => (
+            <Btn key={k} t={t} solid={fit === k} onClick={() => setFit(k)}>{l}</Btn>
+          ))}
+        </SeshHead>
 
         <section className="px-[20px] md:px-[26px] pb-[40px] md:pb-[56px] max-w-[1340px]">
-          <div className="flex flex-wrap gap-[8px]">
-            {[['all', 'All'], ['crew', 'Crew-able'], ['solo', 'Solo only'], ['done', 'Done']].map(([k, l]) => (
-              <Btn key={k} t={t} solid={fit === k} onClick={() => setFit(k)}>{l}</Btn>
-            ))}
-          </div>
-          <p className="mt-[10px] opacity-70 max-w-[640px]">
+          <p className="opacity-70 max-w-[640px]">
             Crew-able works for five to eight of us on one garage of gear, as stations or everyone at once. Solo only needs a pair of bells or a bar for the whole thing, so it goes on my days.
           </p>
           {tagList.length > 0 && (
@@ -93,7 +88,7 @@ export default function SeshSaves() {
         {live !== 0 && !sections.length && <p className="px-[20px] md:px-[26px] pb-[40px] opacity-70">Nothing matches that.</p>}
 
         {sections.map((s) => {
-          const all = open[s.id] || tag
+          const all = open[s.id] || tag || needle
           const shown = all ? s.wods : s.wods.slice(0, 3)
           return (
             <section key={s.id} className="px-[20px] md:px-[26px] pb-[56px] md:pb-[80px]">
@@ -107,7 +102,7 @@ export default function SeshSaves() {
                   <Wod key={w.id} w={w} t={t} />
                 ))}
               </div>
-              {s.wods.length > 3 && !tag && (
+              {s.wods.length > 3 && !tag && !needle && (
                 <div className="mt-[20px]">
                   <Btn t={t} onClick={() => setOpen({ ...open, [s.id]: !open[s.id] })}>{open[s.id] ? 'Show fewer' : `All ${s.wods.length}`}</Btn>
                 </div>
@@ -117,30 +112,17 @@ export default function SeshSaves() {
         })}
 
         <section className="px-[20px] md:px-[26px] pb-[80px] md:pb-[120px]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-[48px] gap-y-[32px] max-w-[1100px]">
-            <div>
-              <h2 className={`${ultra} text-[22px] md:text-[24px] leading-none tracking-[0.3px]`}>Video only</h2>
-              <p className="mt-[8px] opacity-70">Saves where the workout is in the reel and not the caption.</p>
-              <ul className="mt-[12px]">
-                {videoOnly.map((x) => (
-                  <li key={x.url} className="border-t py-[8px]" style={{ borderColor: `${t.ink}40` }}>
-                    <PostLink url={x.url} t={t}>{x.label}</PostLink>
-                    {x.kind === 'stations' && <span className="opacity-70"> · stations</span>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className={`${ultra} text-[22px] md:text-[24px] leading-none tracking-[0.3px]`}>Moves to try</h2>
-              <p className="mt-[8px] opacity-70">Single moves I bookmarked. These feed the Tuesday and Thursday plan.</p>
-              <ul className="mt-[12px]">
-                {INSPO.moves.map((x) => (
-                  <li key={x.name} className="border-t py-[8px]" style={{ borderColor: `${t.ink}40` }}>
-                    {x.url ? <PostLink url={x.url} t={t}>{x.name}</PostLink> : x.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="max-w-[1100px]">
+            <h2 className={`${ultra} text-[22px] md:text-[24px] leading-none tracking-[0.3px]`}>Video only</h2>
+            <p className="mt-[8px] opacity-70">Saves where the workout is in the reel and not the caption.</p>
+            <ul className="mt-[12px] grid grid-cols-1 md:grid-cols-2 gap-x-[48px]">
+              {videoOnly.map((x) => (
+                <li key={x.url} className="border-t py-[8px]" style={{ borderColor: `${t.ink}40` }}>
+                  <PostLink url={x.url} t={t}>{x.label}</PostLink>
+                  {x.kind === 'stations' && <span className="opacity-70"> · stations</span>}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </div>

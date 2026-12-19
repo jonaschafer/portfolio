@@ -78,6 +78,12 @@ export function Line({ l, t }) {
       >
         {l.text}
       </button>
+      {l.url && (
+        <>
+          <span className="opacity-70"> · </span>
+          <PostLink url={l.url} t={t}>saved</PostLink>
+        </>
+      )}
       {open && <p className="text-[15px] md:text-[16px] opacity-80 mt-[4px] mb-[6px] max-w-[420px]">{l.cue}</p>}
     </li>
   )
@@ -162,23 +168,64 @@ export function Wod({ w, t }) {
 }
 
 
-// Today · Saves · Challenges, under the h1 on every /sunday-sesh page.
-export function SeshNav({ here, t }) {
-  const links = [['/sunday-sesh', 'Today'], ['/sunday-sesh/saves', 'Saves'], ['/sunday-sesh/challenges', 'Challenges']]
+// Tab name as the h1, then the tabs. scroll={false} keeps the scroll position
+// when switching tabs.
+export const SESH_TABS = [
+  ['/sunday-sesh', 'Weekly'],
+  ['/sunday-sesh/saves', 'Insta saves'],
+  ['/sunday-sesh/girls', 'Girls'],
+  ['/sunday-sesh/exercises', 'Exercises'],
+  ['/sunday-sesh/hyrox', 'Hyrox'],
+]
+export function SeshHead({ here, t, children }) {
+  const name = SESH_TABS.find(([href]) => href === here)?.[1]
   return (
-    <nav className="flex flex-wrap gap-[8px]" aria-label="Sunday sesh">
-      {links.map(([href, label]) => (
-        <Link
-          key={href}
-          href={href}
-          aria-current={here === href ? 'page' : undefined}
-          className="h-[38px] px-[12px] rounded-[4px] border flex items-center active:scale-[0.97] transition-opacity hover:opacity-80"
-          style={{ borderColor: t.ink, background: here === href ? t.ink : 'transparent', color: here === href ? t.bg : t.ink }}
-        >
-          {label}
-        </Link>
-      ))}
-    </nav>
+    <>
+      <section className="px-[20px] md:px-[26px] pt-[32px] md:pt-[100px] pb-[20px] md:pb-[28px]">
+        <h1 className={`${ultra} text-[40px] md:text-[64px] leading-none tracking-[0.3px]`}>{name}</h1>
+      </section>
+      <div id="sesh-bar-anchor" />
+      {/* Tabs plus the page's own sub nav stay pinned under the site nav. */}
+      <div className="sticky top-[58px] md:top-[67px] z-40 px-[20px] md:px-[26px] py-[12px] mb-[28px] md:mb-[36px] border-b" style={{ backgroundColor: t.bg, borderColor: `${t.ink}40` }}>
+        <nav className="flex gap-[8px] overflow-x-auto md:flex-wrap -mx-[20px] px-[20px] md:mx-0 md:px-0 [scrollbar-width:none] [&>*]:shrink-0" aria-label="Sunday sesh">
+          {SESH_TABS.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              scroll={false}
+              aria-current={here === href ? 'page' : undefined}
+              className="h-[38px] px-[12px] rounded-[4px] border flex items-center active:scale-[0.97] transition-opacity hover:opacity-80"
+              style={{ borderColor: t.ink, background: here === href ? t.ink : 'transparent', color: here === href ? t.bg : t.ink }}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {children && <div className="mt-[10px] flex items-center gap-[8px] overflow-x-auto md:flex-wrap -mx-[20px] px-[20px] md:mx-0 md:px-0 [scrollbar-width:none] [&>*]:shrink-0">{children}</div>}
+      </div>
+    </>
+  )
+}
+
+export function SeshSearch({ value, onChange, t, placeholder }) {
+  return (
+    <input
+      type="search"
+      value={value}
+      onChange={(e) => {
+        onChange(e.target.value)
+        // Filtering shrinks the page, so pull the results back under the bar.
+        requestAnimationFrame(() => {
+          const top = document.getElementById('sesh-bar-anchor')?.offsetTop
+          const nav = document.querySelector('nav.fixed')?.offsetHeight || 0
+          if (top != null && window.scrollY > top - nav) window.scrollTo({ top: top - nav })
+        })
+      }}
+      placeholder={placeholder}
+      aria-label={placeholder}
+      className="h-[38px] w-[170px] md:w-[240px] px-[12px] rounded-[4px] border bg-transparent outline-none placeholder:text-current placeholder:opacity-60"
+      style={{ borderColor: t.ink, color: t.ink }}
+    />
   )
 }
 
@@ -203,6 +250,7 @@ export function useLiveSaves() {
             tags: s.wod.tags || [],
             fit: s.wod.fit || null,
             focus: s.wod.focus || null,
+            moves: s.wod.moves || [],
             done: Boolean(s.done_at),
             created: s.created_at,
           })),
