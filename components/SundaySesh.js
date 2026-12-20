@@ -6,7 +6,7 @@ import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
 import { generate, boardText, sundayOf, isoDay, FORMATS, isSolo } from '../lib/sesh/generate'
-import { social, nichrome, ultra, Seg, Btn, Block, SeshHead, useLiveSaves } from './sesh/ui'
+import { social, nichrome, ultra, Seg, Btn, Block, SeshHead, useLiveSaves, useFaves, FavesOnly, FavedBlocks, faveCount } from './sesh/ui'
 
 // /sunday-sesh: today's board. Sundays open on the crew board (stations, ab
 // circuit), every other day on my solo plan. Everything I rarely touch sits
@@ -36,6 +36,8 @@ export default function SundaySesh() {
   const [copied, setCopied] = useState(false)
   const [tweak, setTweak] = useState(false)
   const live = useLiveSaves()
+  const [favOnly, setFavOnly] = useState(false)
+  const { faves } = useFaves()
 
   // ?m=&n=&t=&d=&f=&r=&ran=&w=&fin=. No m: Sunday opens the crew board, other days mine.
   useEffect(() => {
@@ -126,6 +128,7 @@ export default function SundaySesh() {
           <Btn t={t} onClick={() => setRoll(roll + 1)}>Reroll 🎲</Btn>
           <Btn t={t} solid onClick={copy}>{copied ? 'Copied' : 'Copy board'}</Btn>
           <Btn t={t} solid={tweak} onClick={() => setTweak(!tweak)}>Tweak</Btn>
+          <FavesOnly on={favOnly} onChange={setFavOnly} t={t} count={faveCount(faves, 'board')} />
         </SeshHead>
 
         <section className={`px-[20px] md:px-[26px] ${tweak ? 'pb-[40px] md:pb-[56px]' : ''}`}>
@@ -174,7 +177,9 @@ export default function SundaySesh() {
           )}
         </section>
 
-        {sesh && (
+        {favOnly && <FavedBlocks page="board" t={t} />}
+
+        {!favOnly && sesh && (
           <section className="px-[20px] md:px-[26px] pb-[80px] md:pb-[120px]">
             <div className="flex items-baseline justify-between gap-[16px] mb-[24px] md:mb-[32px]">
               <h2 className={`${ultra} text-[26px] md:text-[30px] leading-none tracking-[0.3px]`}>
@@ -187,9 +192,7 @@ export default function SundaySesh() {
               {what}{' '}
               {solo
                 ? 'Solo, door down, no runs. Right leg first, every time.'
-                : ran
-                  ? 'Legs already ran this morning, so runs stay at 400m.'
-                  : ''}
+                : 'No runs: the rower, plus moves everyone can do at once.'}
             </p>
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[40px] md:gap-y-[56px]">
               {sesh.blocks.map((b) => (
@@ -197,7 +200,7 @@ export default function SundaySesh() {
               ))}
             </ul>
             <p className="mt-[32px] opacity-70 max-w-[640px]">
-              Tap an underlined move for a cue, or an i for how a block runs.{solo ? '' : ' Non-runners bike about 3× the run distance.'}
+              Tap an underlined move for a cue, or an i for how a block runs.
             </p>
             <p className="mt-[40px] opacity-70">
               The first version is at <Link href="/sunday-sesh/v1" className="underline underline-offset-[4px]">/sunday-sesh/v1</Link>.

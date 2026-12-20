@@ -60,6 +60,115 @@ export function InfoDot({ open, onClick, t, label }) {
   )
 }
 
+
+// ---- Faves + copy ----------------------------------------------------------
+// Faves work like the personal log: a round heart, red when on, and a heart
+// in the pinned bar that shows faves only. Stored on this device
+// (localStorage) as a snapshot, so a faved board survives rerolls.
+const FAVE_KEY = 'sesh-faves'
+const FAVE_RED = '#FF000F'
+const readFaves = () => {
+  try {
+    return JSON.parse(localStorage.getItem(FAVE_KEY) || '{}')
+  } catch {
+    return {}
+  }
+}
+export function useFaves() {
+  const [faves, setFaves] = useState({})
+  useEffect(() => {
+    setFaves(readFaves())
+    const sync = () => setFaves(readFaves())
+    window.addEventListener('storage', sync)
+    window.addEventListener('sesh-faves', sync)
+    return () => {
+      window.removeEventListener('storage', sync)
+      window.removeEventListener('sesh-faves', sync)
+    }
+  }, [])
+  const toggle = (id, item) => {
+    const next = readFaves()
+    if (next[id]) delete next[id]
+    else next[id] = { ...item, faved: Date.now() }
+    localStorage.setItem(FAVE_KEY, JSON.stringify(next))
+    window.dispatchEvent(new Event('sesh-faves'))
+  }
+  return { faves, isFave: (id) => Boolean(faves[id]), toggle }
+}
+// A stable id from a page and the card's content.
+export const faveId = (page, title, lines) => {
+  const str = `${title}|${lines.join('|')}`
+  let h = 0
+  for (let i = 0; i < str.length; i++) h = (Math.imul(h, 31) + str.charCodeAt(i)) | 0
+  return `${page}:${(h >>> 0).toString(36)}`
+}
+
+export function FaveBtn({ on, onClick, t, small }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      aria-label={on ? 'Unfave' : 'Fave'}
+      className={`${small ? 'w-[30px] h-[30px] text-[16px]' : 'w-[38px] h-[38px] text-[19px]'} shrink-0 rounded-full border leading-none flex items-center justify-center active:scale-[0.94] transition-colors`}
+      style={{ borderColor: on ? FAVE_RED : `${t.ink}60`, color: on ? FAVE_RED : t.ink }}
+    >
+      {on ? '♥' : '♡'}
+    </button>
+  )
+}
+// The pinned-bar toggle: faves only.
+export function FavesOnly({ on, onChange, t, count }) {
+  return (
+    <span className="inline-flex items-center gap-[6px]">
+      <button
+        type="button"
+        onClick={() => onChange(!on)}
+        aria-pressed={on}
+        aria-label="Show faves only"
+        className="w-[38px] h-[38px] shrink-0 rounded-full border text-[19px] leading-none flex items-center justify-center active:scale-[0.94] transition-colors"
+        style={{ borderColor: on ? FAVE_RED : t.ink, color: on ? FAVE_RED : t.ink }}
+      >
+        {on ? '♥' : '♡'}
+      </button>
+      {count > 0 && <span className="tabular-nums opacity-70">{count}</span>}
+    </span>
+  )
+}
+
+// Plain text for texting someone: the headline and the moves. No cues, no
+// "how it works", no links.
+export const copyText = (title, lines) => [title, ...lines.filter(Boolean)].join('\n')
+export function CopyBtn({ text, t, small }) {
+  const [done, setDone] = useState(false)
+  const copy = async () => {
+    await navigator.clipboard.writeText(typeof text === 'function' ? text() : text)
+    setDone(true)
+    setTimeout(() => setDone(false), 1400)
+  }
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className={`${small ? 'h-[30px] px-[10px] text-[15px]' : 'h-[38px] px-[12px]'} shrink-0 rounded-full border active:scale-[0.97] transition-opacity hover:opacity-80`}
+      style={{ borderColor: `${t.ink}60`, color: t.ink }}
+    >
+      {done ? 'Copied' : 'Copy'}
+    </button>
+  )
+}
+// Heart + copy, side by side, for the top right of a card.
+export function CardActions({ page, title, lines, copyLines, item, t, small = true }) {
+  const { isFave, toggle } = useFaves()
+  const id = faveId(page, title, lines)
+  return (
+    <div className="flex items-center gap-[6px] shrink-0">
+      <CopyBtn text={copyText(title, copyLines || lines)} t={t} small={small} />
+      <FaveBtn on={isFave(id)} onClick={() => toggle(id, { page, title, lines, ...item })} t={t} small={small} />
+    </div>
+  )
+}
+
 // Sub-heads inside a saved WOD ("warm up", "finisher") read as labels.
 export const SUBHEAD = /^(warm ?up|stations?\b.*|ab finisher|finisher|then, in order:)$/i
 
@@ -97,7 +206,8 @@ export function PostLink({ url, t, children }) {
   )
 }
 
-export function Block({ b, t }) {
+const blockSnap = (b) => ({ key: b.key, format: b.format, title: b.title, label: b.label, lines: b.lines, what: b.what, group: b.group, url: b.url || null, source: b.source || null })
+export function Block({ b, t, page = 'board' }) {
   const [open, setOpen] = useState(false)
   return (
     <li className="border-t pt-[16px] md:pt-[20px]" style={{ borderColor: `${t.ink}40` }}>
@@ -109,7 +219,10 @@ export function Block({ b, t }) {
             {b.title}
           </h3>
         </div>
-        <InfoDot open={open} onClick={() => setOpen(!open)} t={t} label={`How ${b.format} works`} />
+        <div className="flex items-center gap-[6px]">
+          <CardActions page={page} title={b.title} lines={b.lines.map((l) => l.text)} item={{ block: blockSnap(b) }} t={t} />
+          <InfoDot open={open} onClick={() => setOpen(!open)} t={t} label={`How ${b.format} works`} />
+        </div>
       </div>
       {open && (
         <div className="mt-[12px] p-[14px] rounded-[4px] text-[15px] md:text-[16px] leading-[1.35]" style={{ background: `${t.ink}14` }}>
@@ -146,7 +259,10 @@ export function Wod({ w, t }) {
           <img src={w.thumb} alt="" className="mb-[10px] w-[96px] h-[128px] object-cover" loading="lazy" />
         </a>
       )}
-      <p className={`${ultra} text-[18px] md:text-[20px] leading-[1.1]`}>{w.title}</p>
+      <div className="flex items-start justify-between gap-[12px]">
+        <p className={`${ultra} text-[18px] md:text-[20px] leading-[1.1]`}>{w.title}</p>
+        <CardActions page="saves" title={w.title} lines={w.lines} item={{ wid: w.id }} t={t} />
+      </div>
       <ul className="mt-[8px] leading-[1.3]">
         {w.lines.map((l, i) => (
           <li key={i} className={SUBHEAD.test(l) ? `${nichrome} italic pt-[6px] opacity-80` : 'py-[1px]'}>{l}</li>
@@ -168,6 +284,28 @@ export function Wod({ w, t }) {
 }
 
 
+// Faves-only view for the board pages (Weekly, Kiddos): every faved block
+// from that page, newest first.
+export function FavedBlocks({ page, t }) {
+  const { faves } = useFaves()
+  const list = Object.values(faves).filter((f) => f.page === page && f.block).sort((a, b) => b.faved - a.faved)
+  return (
+    <section className="px-[20px] md:px-[26px] pb-[80px] md:pb-[120px]">
+      <h2 className={`${ultra} text-[26px] md:text-[30px] leading-none tracking-[0.3px] mb-[24px] md:mb-[32px]`}>Faves</h2>
+      {list.length ? (
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[40px] md:gap-y-[56px]">
+          {list.map((f) => (
+            <Block key={f.faved} b={f.block} t={t} page={page} />
+          ))}
+        </ul>
+      ) : (
+        <p className="opacity-70">No faves yet. Tap the heart on a block you liked.</p>
+      )}
+    </section>
+  )
+}
+export const faveCount = (faves, page) => Object.values(faves).filter((f) => f.page === page).length
+
 // Tab name as the h1, then the tabs. scroll={false} keeps the scroll position
 // when switching tabs.
 export const SESH_TABS = [
@@ -176,6 +314,8 @@ export const SESH_TABS = [
   ['/sunday-sesh/girls', 'Girls'],
   ['/sunday-sesh/exercises', 'Exercises'],
   ['/sunday-sesh/hyrox', 'Hyrox'],
+  ['/sunday-sesh/block-rox', 'Block Rox'],
+  ['/sunday-sesh/kiddos', 'Kiddos'],
 ]
 export function SeshHead({ here, t, children }) {
   const name = SESH_TABS.find(([href]) => href === here)?.[1]

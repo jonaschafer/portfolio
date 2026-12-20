@@ -5,7 +5,7 @@ import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
 import { SAVED_WODS, INSPO } from '../lib/sesh/generate'
-import { social, nichrome, ultra, Btn, Wod, PostLink, SeshHead, SeshSearch, useLiveSaves } from './sesh/ui'
+import { social, nichrome, ultra, Btn, Wod, PostLink, SeshHead, SeshSearch, useLiveSaves, useFaves, FavesOnly, faveId, faveCount } from './sesh/ui'
 
 // /sunday-sesh/saves: the library. Instagram saves shared from the phone
 // (lib/sesh/ingest.js) grouped by what they train, plus my logged WODs and the
@@ -43,11 +43,14 @@ export default function SeshSaves() {
     }
   }, [live])
 
+  const { faves } = useFaves()
+  const [favOnly, setFavOnly] = useState(false)
+  const faved = (w) => !favOnly || Boolean(faves[faveId('saves', w.title, w.lines)])
   const FIT = { all: () => true, crew: (w) => w.fit !== 'solo', solo: (w) => w.fit === 'solo', done: (w) => w.done || w.logged }
   // Search matches the title, any line, a tag, a move or the account.
   const needle = q.trim().toLowerCase()
   const found = (w) => !needle || [w.title, w.source, ...w.lines, ...(w.tags || []), ...(w.moves || [])].some((v) => v && v.toLowerCase().includes(needle))
-  const pool = SAVED_WODS.filter(FIT[fit]).filter((w) => !tag || (w.tags || []).includes(tag)).filter(found)
+  const pool = SAVED_WODS.filter(FIT[fit]).filter((w) => !tag || (w.tags || []).includes(tag)).filter(found).filter(faved)
   const tagCount = {}
   for (const w of SAVED_WODS) for (const g of w.tags || []) tagCount[g] = (tagCount[g] || 0) + 1
   const tagList = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a])
@@ -67,6 +70,7 @@ export default function SeshSaves() {
           {[['all', 'All'], ['crew', 'Crew-able'], ['solo', 'Solo only'], ['done', 'Done']].map(([k, l]) => (
             <Btn key={k} t={t} solid={fit === k} onClick={() => setFit(k)}>{l}</Btn>
           ))}
+          <FavesOnly on={favOnly} onChange={setFavOnly} t={t} count={faveCount(faves, 'saves')} />
         </SeshHead>
 
         <section className="px-[20px] md:px-[26px] pb-[40px] md:pb-[56px] max-w-[1340px]">
@@ -88,7 +92,7 @@ export default function SeshSaves() {
         {live !== 0 && !sections.length && <p className="px-[20px] md:px-[26px] pb-[40px] opacity-70">Nothing matches that.</p>}
 
         {sections.map((s) => {
-          const all = open[s.id] || tag || needle
+          const all = open[s.id] || tag || needle || favOnly
           const shown = all ? s.wods : s.wods.slice(0, 3)
           return (
             <section key={s.id} className="px-[20px] md:px-[26px] pb-[56px] md:pb-[80px]">

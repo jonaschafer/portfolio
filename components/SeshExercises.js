@@ -7,7 +7,7 @@ import useRandomTheme from './useRandomTheme'
 import { INSPO } from '../lib/sesh/generate'
 import { STATIONS, HYROX, WARMUP_GENERAL, WARMUP_HIP, HIP_AFTER } from '../lib/sesh/data'
 import { GLUTE_MED_BAND, GLUTE_MED_LOADED, ADDUCTORS, HIP_FLEXORS, WARM, HINGE, SQUAT, PULL, PRESS, CARRY_CORE } from '../lib/sesh/solo'
-import { social, nichrome, ultra, Btn, PostLink, SeshHead, SeshSearch } from './sesh/ui'
+import { social, nichrome, ultra, Btn, PostLink, SeshHead, SeshSearch, FaveBtn, CopyBtn, copyText, useFaves, FavesOnly, faveCount } from './sesh/ui'
 
 // /sunday-sesh/exercises: every move the boards deal, with a dose and a cue,
 // grouped by what it's for. Right leg first, because that's where Tuesday and
@@ -121,8 +121,10 @@ for (const [from, gid, label, as] of FILE) {
 export const HYROX_GROUP = GROUPS.find((g) => g.id === 'hyrox')
 const SHOWN = GROUPS.filter((g) => g.id !== 'hyrox')
 
-export function Ex({ x, t }) {
+export function Ex({ x, t, page = 'moves' }) {
   const [open, setOpen] = useState(false)
+  const { isFave, toggle } = useFaves()
+  const id = `${page}:${x.name.toLowerCase()}`
   const name = (
     <>
       <span className={x.cue ? 'underline decoration-dotted underline-offset-[4px]' : ''} style={{ textDecorationColor: `${t.ink}80` }}>
@@ -132,7 +134,8 @@ export function Ex({ x, t }) {
     </>
   )
   return (
-    <li className="border-t py-[8px]" style={{ borderColor: `${t.ink}40` }}>
+    <li className="border-t py-[8px] flex items-start justify-between gap-[12px]" style={{ borderColor: `${t.ink}40` }}>
+      <div>
       {x.cue ? (
         <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="text-left hover:opacity-80">
           {name}
@@ -147,6 +150,8 @@ export function Ex({ x, t }) {
         </>
       )}
       {open && x.cue && <p className="text-[15px] md:text-[16px] opacity-80 mt-[4px] max-w-[460px]">{x.cue}</p>}
+      </div>
+      <FaveBtn small on={isFave(id)} onClick={() => toggle(id, { page, name: x.name })} t={t} />
     </li>
   )
 }
@@ -154,10 +159,12 @@ export function Ex({ x, t }) {
 export default function SeshExercises() {
   const { theme: t, ready } = useRandomTheme()
   const [q, setQ] = useState('')
+  const [favOnly, setFavOnly] = useState(false)
+  const { faves } = useFaves()
 
   // Search matches the name, dose, cue or the part it sits in ("adductor").
   const needle = q.trim().toLowerCase()
-  const hit = (x, label = '') => !needle || [x.name, x.dose, x.cue, label].some((v) => v && v.toLowerCase().includes(needle))
+  const hit = (x, label = '') => (!favOnly || faves[`moves:${x.name.toLowerCase()}`]) && (!needle || [x.name, x.dose, x.cue, label].some((v) => v && v.toLowerCase().includes(needle)))
   const groups = SHOWN.map((g) => ({
     ...g,
     parts: g.parts.map(([label, list]) => [label, list.filter((x) => hit(x, `${g.name} ${label}`))]).filter(([, list]) => list.length),
@@ -175,9 +182,10 @@ export default function SeshExercises() {
           {sections.map(([id, name]) => (
             <Btn key={id} t={t} onClick={() => jump(id)}>{name}</Btn>
           ))}
+          <FavesOnly on={favOnly} onChange={setFavOnly} t={t} count={faveCount(faves, 'moves')} />
         </SeshHead>
 
-        {!sections.length && <p className="px-[20px] md:px-[26px] pb-[80px] opacity-70">No moves match &ldquo;{q}&rdquo;.</p>}
+        {!sections.length && <p className="px-[20px] md:px-[26px] pb-[80px] opacity-70">{favOnly && !needle ? 'No faves yet. Tap the heart on a move.' : <>No moves match &ldquo;{q}&rdquo;.</>}</p>}
 
         {groups.map((g) => (
           <section key={g.id} id={g.id} className="px-[20px] md:px-[26px] pb-[56px] md:pb-[80px] scroll-mt-[200px]">
@@ -186,7 +194,10 @@ export default function SeshExercises() {
             <div className="mt-[20px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[28px] max-w-[1340px]">
               {g.parts.map(([label, list]) => (
                 <div key={label || g.id}>
-                  {label && <p className={`${nichrome} italic text-[18px] md:text-[19px]`}>{label}</p>}
+                  <div className="flex items-center justify-between gap-[12px]">
+                    <p className={`${nichrome} italic text-[18px] md:text-[19px]`}>{label || g.name}</p>
+                    <CopyBtn small t={t} text={copyText(label || g.name, list.map((x) => (x.dose ? `${x.name}, ${x.dose}` : x.name)))} />
+                  </div>
                   <ul className="mt-[8px]">
                     {list.map((x) => (
                       <Ex key={x.name} x={x} t={t} />

@@ -7,7 +7,7 @@ import useRandomTheme from './useRandomTheme'
 import { benchmarkFor, BENCH, sundayOf, daysTo } from '../lib/sesh/generate'
 import { BENCHMARKS, RACE } from '../lib/sesh/data'
 import { HYROX_GROUP, Ex } from './SeshExercises'
-import { social, nichrome, ultra, Seg, Btn, SUBHEAD, SeshHead } from './sesh/ui'
+import { social, nichrome, ultra, Seg, Btn, SUBHEAD, SeshHead, CardActions, CopyBtn, copyText } from './sesh/ui'
 
 // /sunday-sesh/hyrox: everything pointed at HYROX Portland. The monthly
 // benchmark (?b= to share one) and the stations: the eight race stations in
@@ -47,7 +47,10 @@ export default function SeshHyrox() {
           </div>
           <div className="border-t pt-[16px] md:pt-[20px] grid md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-[48px] gap-y-[16px] max-w-[1100px]" style={{ borderColor: `${t.ink}40` }}>
             <div>
-              <p className={`${ultra} text-[20px] md:text-[24px] leading-[1.05]`}>{shown.name}</p>
+              <div className="flex items-start justify-between gap-[12px]">
+                <p className={`${ultra} text-[20px] md:text-[24px] leading-[1.05]`}>{shown.name}</p>
+                <CardActions page="hyrox" title={shown.name} lines={shown.lines} item={{ bench: shown.id }} t={t} />
+              </div>
               <ul className="mt-[12px] text-[18px] md:text-[20px] leading-[1.25]">
                 {shown.lines.map((l) => (
                   <li key={l} className={SUBHEAD.test(l) ? `${nichrome} italic pt-[6px] opacity-80` : 'py-[3px]'}>{l}</li>
@@ -74,7 +77,10 @@ export default function SeshHyrox() {
           <div className="mt-[20px] grid grid-cols-1 md:grid-cols-2 gap-x-[48px] gap-y-[28px] max-w-[1100px]">
             {HYROX_GROUP.parts.map(([label, list]) => (
               <div key={label}>
-                <p className={`${nichrome} italic text-[18px] md:text-[19px]`}>{label}</p>
+                <div className="flex items-center justify-between gap-[12px]">
+                  <p className={`${nichrome} italic text-[18px] md:text-[19px]`}>{label}</p>
+                  <CopyBtn small t={t} text={copyText(label === 'The eight' ? 'Hyrox stations' : label, list.map((x) => x.name))} />
+                </div>
                 <ul className="mt-[8px]">
                   {list.map((x) => (
                     <Ex key={x.name} x={x} t={t} />
