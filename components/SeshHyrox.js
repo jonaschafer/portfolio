@@ -9,7 +9,7 @@ import { BENCHMARKS, RACE } from '../lib/sesh/data'
 import { HYROX_GROUP, Ex } from './SeshExercises'
 import { social, nichrome, ultra, Seg, Btn, SUBHEAD, SeshHead, CardActions, CopyBtn, copyText } from './sesh/ui'
 
-// /sunday-sesh/hyrox: everything pointed at HYROX Portland. The monthly
+// /sunday-sesh/hyrox: Hyrox-style training, pointed at Block Rox. The monthly
 // benchmark (?b= to share one) and the stations: the eight race stations in
 // garage form plus the engine moves, with bookmarked posts filed in.
 export default function SeshHyrox() {
@@ -65,7 +65,7 @@ export default function SeshHyrox() {
               <p className="mt-[8px]">{shown.note}</p>
               <p className="mt-[8px] opacity-70">
                 {shown === bench ? 'This month\'s, for the first Sunday. ' : ''}
-                Dec and Jan: Half Rox A. Feb: Half Rox B. Mar: A again. Apr: the full sim. May: race week, so a 1k row and rest.
+                Dec and Jan: Half Rox A. Feb: Half Rox B. Mar 7: the Block Rox practice run. Apr and May: Half Rox A and B again. Jun 6: Block Rox.
               </p>
             </div>
           </div>
@@ -73,7 +73,7 @@ export default function SeshHyrox() {
 
         <section id="stations" className="px-[20px] md:px-[26px] pb-[80px] md:pb-[120px] scroll-mt-[200px]">
           <h2 className={`${ultra} text-[26px] md:text-[30px] leading-none tracking-[0.3px]`}>Stations</h2>
-          <p className="mt-[8px] opacity-70 max-w-[640px]">The eight race stations, garage versions, in race order. Tap one for how to do it here.</p>
+          <p className="mt-[8px] opacity-70 max-w-[640px]">The eight Hyrox stations, garage versions, in race order. Block Rox uses six of them. Tap one for how to do it here.</p>
           <div className="mt-[20px] grid grid-cols-1 md:grid-cols-2 gap-x-[48px] gap-y-[28px] max-w-[1100px]">
             {HYROX_GROUP.parts.map(([label, list]) => (
               <div key={label}>

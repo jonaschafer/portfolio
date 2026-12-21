@@ -32,6 +32,40 @@ const stepsFor = (fam) =>
     ]
   })
 
+// Race day, loud. Plus the countdown and the March practice run.
+const toDate = (iso) => new Date(`${iso}T08:00:00`)
+const longDate = (iso) => toDate(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+const shortDate = (iso) => toDate(iso).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+const daysUntil = (iso) => Math.ceil((toDate(iso) - new Date()) / 86400000)
+
+function DateBanner({ t }) {
+  const [now, setNow] = useState(null)
+  useEffect(() => setNow(true), [])
+  if (!B.date) return null
+  const d = now ? daysUntil(B.date) : null
+  const p = now && B.practice ? daysUntil(B.practice) : null
+  return (
+    <section className="px-[20px] md:px-[26px] pb-[40px] md:pb-[64px]">
+      <div className="border-y-[3px] py-[20px] md:py-[28px]" style={{ borderColor: t.ink }}>
+        <p className={`${nichrome} italic text-[18px] md:text-[22px]`}>Block Rox is on</p>
+        <p className={`${ultra} text-[56px] md:text-[104px] desktop:text-[136px] leading-[0.92] tracking-[0.5px] mt-[6px]`}>
+          {longDate(B.date).replace(/, \d{4}$/, '')}
+        </p>
+        <p className="mt-[12px] text-[18px] md:text-[22px] leading-[1.25] tabular-nums">
+          {toDate(B.date).getFullYear()}, 8am, from our driveway.{d != null && d > 0 && <> <span className={`${ultra}`}>{d} days</span> to go.</>}
+          {d === 0 && <> <span className={`${ultra}`}>Today.</span></>}
+        </p>
+        {B.practice && (
+          <p className="mt-[16px] max-w-[720px] text-[16px] md:text-[18px] leading-[1.3]">
+            <span className={`${ultra}`}>Practice run: {shortDate(B.practice)}.</span> The full thing, same order, same sheets, at a Sunday sesh. Write your time down so June has something to beat.
+            {p != null && p > 0 && <span className="opacity-70 tabular-nums"> {p} days out.</span>}
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function SubTabs({ view, t }) {
   return (
     <div className="flex" role="tablist" aria-label="Block Rox version">
@@ -93,7 +127,7 @@ function Sheet({ fam, t, printing }) {
         </div>
       </div>
       <p className="mt-[10px] max-w-[640px]">
-        Everyone starts together. Go top to bottom on this sheet (it starts at station {fam}, so families aren&apos;t on the same gear) and check each box when it&apos;s done. Kids run or ride and stick together. Whoever finishes a station first cheers on the rest until the next run or ride. No winners, no losers, just done.
+        {B.date && <><span className={ultra}>{longDate(B.date)}, 8am.</span>{' '}</>}Everyone starts together. Go top to bottom on this sheet (it starts at station {fam}, so families aren&apos;t on the same gear) and check each box when it&apos;s done. Kids run or ride and stick together. Whoever finishes a station first cheers on the rest until the next run or ride. No winners, no losers, just done.
       </p>
       <p className="mt-[14px] sheet-only">Family: ______________________________</p>
       <div className="mt-[20px] grid grid-cols-[28px_minmax(0,1fr)_minmax(0,1fr)] gap-x-[12px] md:gap-x-[20px] items-end pb-[6px]">
@@ -225,6 +259,7 @@ export default function SeshBlockRox({ view = 'grownups' }) {
           )}
         </SeshHead>
 
+        <DateBanner t={t} />
         {view === 'kids' && <FamilySheets t={t} fam={fam} printAll={printAll} />}
         {view !== 'kids' && (
         <>
@@ -241,7 +276,7 @@ export default function SeshBlockRox({ view = 'grownups' }) {
           </div>
           <p className="mt-[8px] opacity-70 max-w-[640px]">
             Like the race: a {B.run} run or ride, then a station, six times. Six stations, the ones we have gear for. Kids do their own version alongside:{' '}
-            <Link href="/sunday-sesh/block-rox/kids" className="underline underline-offset-[4px]">the family sheet</Link>. {B.date ? `On ${B.date}.` : 'Date TBD.'}
+            <Link href="/sunday-sesh/block-rox/kids" className="underline underline-offset-[4px]">the family sheet</Link>. {B.date ? `${longDate(B.date)}, with a practice run ${shortDate(B.practice)}.` : 'Date TBD.'}
           </p>
           <ol className="mt-[20px]">
             {B.stations.map((s, i) => [

@@ -115,14 +115,14 @@
           ]
         },
         {
-          "name": "Your pick",
-          "focus": "from Instagram",
+          "name": "Tue/Thu focus",
+          "focus": "from the board",
           "day": "Tuesdays and Thursdays",
           "moves": [
-            "Hinge or squat, one per session",
-            "Pull, one per session",
-            "Carry or core, one per session",
-            "Length, 20 to 40 min after the run"
+            "Tue, right leg · hinge + pull (pull-up progression) · rowing posture (Y and T raises)",
+            "Thu, right leg · squat + single leg · arms, chest, abs",
+            "PT days, glute med · one ankle move · one lateral move",
+            "Board, jonschafer.com/sunday-sesh, 30 to 40 min after the run"
           ]
         },
         {
@@ -168,14 +168,14 @@
           ]
         },
         {
-          "name": "Your pick",
-          "focus": "from Instagram",
+          "name": "Tue/Thu focus",
+          "focus": "from the board",
           "day": "Tuesdays and Thursdays",
           "moves": [
-            "Hinge or squat, one per session",
-            "Pull, one per session",
-            "Carry or core, one per session",
-            "Length, 20 to 40 min after the run"
+            "Tue, right leg · hinge + pull (pull-up progression) · rowing posture (Y and T raises)",
+            "Thu, right leg · squat + single leg · arms, chest, abs",
+            "PT days, glute med · one ankle move · one lateral move",
+            "Board, jonschafer.com/sunday-sesh, 30 to 40 min after the run"
           ]
         },
         {
@@ -817,18 +817,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 6 miles, ~1,250 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 6 miles, ~1,250 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "6 miles",
             "vert": "1,250 ft",
             "runOneLine": "6 miles, ~1,250 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 3 miles, ~250 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 3 miles, ~250 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "3 miles",
             "vert": "250 ft",
@@ -839,18 +839,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 5 miles, ~1,100 ft. Hill session: 4 to 6 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 5 miles, ~1,100 ft. Hill session: 4 to 6 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "5 miles",
             "vert": "1,100 ft",
             "runOneLine": "5 miles, ~1,100 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "Row 1 on, 1 off",
-          "content": "**Row:** 10 min easy, then 10 × 1 min at 26 to 28 spm with 1 min easy paddle. Fast and long, not frantic. Keeps the top end without beating up the legs.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Row:** 10 min easy, then 10 × 1 min at 26 to 28 spm with 1 min easy paddle. Fast and long, not frantic. Keeps the top end without beating up the legs.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "rowOneLine": "10 × 1 min @ 26 to 28 spm, 1 min easy",
             "ptOneLine": "PT, 15 min"
@@ -891,18 +891,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 7 miles, ~1,450 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 7 miles, ~1,450 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "7 miles",
             "vert": "1,450 ft",
             "runOneLine": "7 miles, ~1,450 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 4 miles, ~300 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 4 miles, ~300 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "4 miles",
             "vert": "300 ft",
@@ -913,18 +913,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 6 miles, ~1,300 ft. Hill session: 4 to 6 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 6 miles, ~1,300 ft. Hill session: 4 to 6 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "6 miles",
             "vert": "1,300 ft",
             "runOneLine": "6 miles, ~1,300 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "Row intervals, 4 × 6 min",
-          "content": "**Row:** 10 min easy, then 4 × 6 min at 24 spm, 2 min easy between. Steady-hard, same split every rep.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
+          "content": "**Row:** 10 min easy, then 4 × 6 min at 24 spm, 2 min easy between. Steady-hard, same split every rep.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
           "summary": {
             "rowOneLine": "4 × 6 min @ 24 spm, 2 min easy",
             "ptOneLine": "PT, 15 min"
@@ -965,18 +965,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 8 miles, ~1,700 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 8 miles, ~1,700 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "8 miles",
             "vert": "1,700 ft",
             "runOneLine": "8 miles, ~1,700 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 4 miles, ~300 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 4 miles, ~300 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "4 miles",
             "vert": "300 ft",
@@ -987,18 +987,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 7 miles, ~1,550 ft. Hill session: 4 to 6 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 7 miles, ~1,550 ft. Hill session: 4 to 6 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "7 miles",
             "vert": "1,550 ft",
             "runOneLine": "7 miles, ~1,550 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "Row 1 on, 1 off",
-          "content": "**Row:** 10 min easy, then 10 × 1 min at 26 to 28 spm with 1 min easy paddle. Fast and long, not frantic. Keeps the top end without beating up the legs.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Row:** 10 min easy, then 10 × 1 min at 26 to 28 spm with 1 min easy paddle. Fast and long, not frantic. Keeps the top end without beating up the legs.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "rowOneLine": "10 × 1 min @ 26 to 28 spm, 1 min easy",
             "ptOneLine": "PT, 15 min"
@@ -1039,18 +1039,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 6 miles, ~1,250 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 6 miles, ~1,250 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "6 miles",
             "vert": "1,250 ft",
             "runOneLine": "6 miles, ~1,250 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 3 miles, ~250 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 3 miles, ~250 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "3 miles",
             "vert": "250 ft",
@@ -1061,18 +1061,18 @@
         {
           "day": "Thursday",
           "title": "Easy hills + lift",
-          "content": "**Run:** 6 miles, ~1,300 ft. Down week. Easy rolling hills, no repeats.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 6 miles, ~1,300 ft. Down week. Easy rolling hills, no repeats.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nRPE 7 to 8. Down weeks: drop one set from everything.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "6 miles",
             "vert": "1,300 ft",
             "runOneLine": "6 miles, ~1,300 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "2k test",
-          "content": "**Row:** 10 min easy, 3 × 10 strokes building, 3 min easy, then 2k all out at 26 spm with long strokes. Open at your last 2k’s average pace, settle there for the first 1,500, and only lift the rate for the last 500 if there’s something left. Compare to Oct 20 (11:20.0 at 20.7 spm). Exhale hard on every drive, no breath holds. Log it on /row.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
+          "content": "**Row:** 10 min easy, 3 × 10 strokes building, 3 min easy, then 2k all out at 26 spm with long strokes. Open at your last 2k’s average pace, settle there for the first 1,500, and only lift the rate for the last 500 if there’s something left. Compare to Oct 20 (11:20.0 at 20.7 spm). Exhale hard on every drive, no breath holds. Log it on /row.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
           "summary": {
             "rowOneLine": "2k test @ 26 spm",
             "ptOneLine": "PT, 15 min"
@@ -1113,18 +1113,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 8 miles, ~1,700 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 8 miles, ~1,700 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "8 miles",
             "vert": "1,700 ft",
             "runOneLine": "8 miles, ~1,700 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "5 miles",
             "vert": "500 ft",
@@ -1135,18 +1135,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 7 miles, ~1,550 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 7 miles, ~1,550 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "7 miles",
             "vert": "1,550 ft",
             "runOneLine": "7 miles, ~1,550 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "PT",
-          "content": "**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "ptOneLine": "PT, 15 min"
           }
@@ -1186,18 +1186,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 8 miles, ~1,700 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 8 miles, ~1,700 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "8 miles",
             "vert": "1,700 ft",
             "runOneLine": "8 miles, ~1,700 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "5 miles",
             "vert": "500 ft",
@@ -1208,18 +1208,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 8 miles, ~1,750 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 8 miles, ~1,750 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "8 miles",
             "vert": "1,750 ft",
             "runOneLine": "8 miles, ~1,750 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "Shakeout",
-          "content": "**Run:** 3 miles, ~300 ft. Very easy, flat. The day before rest, two days before the long run.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
+          "content": "**Run:** 3 miles, ~300 ft. Very easy, flat. The day before rest, two days before the long run.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
           "summary": {
             "distance": "3 miles",
             "vert": "300 ft",
@@ -1262,18 +1262,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 9 miles, ~1,900 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 9 miles, ~1,900 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "9 miles",
             "vert": "1,900 ft",
             "runOneLine": "9 miles, ~1,900 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "5 miles",
             "vert": "500 ft",
@@ -1284,18 +1284,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 9 miles, ~2,000 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 9 miles, ~2,000 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "9 miles",
             "vert": "2,000 ft",
             "runOneLine": "9 miles, ~2,000 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "Shakeout",
-          "content": "**Run:** 4 miles, ~400 ft. Very easy, flat. The day before rest, two days before the long run.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 4 miles, ~400 ft. Very easy, flat. The day before rest, two days before the long run.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "4 miles",
             "vert": "400 ft",
@@ -1338,18 +1338,18 @@
         {
           "day": "Tuesday",
           "title": "TTT group run + lift",
-          "content": "**Run:** 9 miles, ~1,900 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. Sunday hit legs, so lean on pull, press and single leg today.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
+          "content": "**Run:** 9 miles, ~1,900 ft. Tuesday crew is back. Keep it conversational on the climbs and let the group go if they push.\n\n**Lift, 30 to 40 min after the run:** right leg first, then hinge + pull (the pull-up progression), then rowing posture (Y and T raises). Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 isometrics or lift-offs, 2 × 5 in the warmup\n- Banded side walks, 3 × 15 steps each way\n- Step-downs, 3 × 8 per leg, slow",
           "summary": {
             "distance": "9 miles",
             "vert": "1,900 ft",
             "runOneLine": "9 miles, ~1,900 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + hinge/pull + posture"
           }
         },
         {
           "day": "Wednesday",
           "title": "Recovery run",
-          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each",
+          "content": "**Run:** 5 miles, ~500 ft. Flat and slow, the day after Tuesday. This is the first run to cut if anything aches.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh",
           "summary": {
             "distance": "5 miles",
             "vert": "500 ft",
@@ -1360,18 +1360,18 @@
         {
           "day": "Thursday",
           "title": "BPA hills + lift",
-          "content": "**Run:** 9 miles, ~2,000 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, your pick:** whatever you found on Instagram this week, 20 to 40 min, after the run. Keep a hinge or squat, a pull, and a carry or core move in it. The long run is three days out, so keep legs moderate.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
+          "content": "**Run:** 9 miles, ~2,000 ft. Hill session: 6 to 8 × 2 to 3 min climbs at a strong, relaxed effort, jog down. Powerhike the steep stuff.\n\n**Lift, 30 to 40 min after the run:** right leg first, then squat + single leg (moderate, the long run is three days out), then arms, chest and abs. Today's board: jonschafer.com/sunday-sesh.\nMaintenance. Same weights, fewer sets, so the running gets the recovery.\n\n**Right hip add-ons:**\n- 90/90 hip switches, 2 × 10 in the warmup\n- Side-lying hip abduction, 3 × 12 to 15, heel slightly back, toes level or down\n- Suitcase carry, 3 × 30 to 40 m per side",
           "summary": {
             "distance": "9 miles",
             "vert": "2,000 ft",
             "runOneLine": "9 miles, ~2,000 ft",
-            "strengthOneLine": "Your pick"
+            "strengthOneLine": "Right leg + squat + arms/chest/abs"
           }
         },
         {
           "day": "Friday",
           "title": "Shakeout",
-          "content": "**Run:** 4 miles, ~400 ft. Very easy, flat. The day before rest, two days before the long run.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
+          "content": "**Run:** 4 miles, ~400 ft. Very easy, flat. The day before rest, two days before the long run.\n\n**PT, 15 min, right hip + knee:**\n- 90/90 hip switches, 2 × 10\n- Step-downs, 2 × 10 per side, slow\n- Wall sit, 3 × 45 to 60 s\n- SL glute bridge, 2 × 12 per side\n- Foam roll outer quad and TFL, then kneeling TFL stretch, 60 s each\n- One ankle move and one lateral move (lateral lunges, skaters), from the board at jonschafer.com/sunday-sesh\n\n**Check:** lift-off test, right vs left. Note the height in the Strava description, and whether the outer knee was quiet this week.",
           "summary": {
             "distance": "4 miles",
             "vert": "400 ft",

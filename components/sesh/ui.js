@@ -313,8 +313,8 @@ export const SESH_TABS = [
   ['/sunday-sesh/saves', 'Insta saves'],
   ['/sunday-sesh/girls', 'Girls'],
   ['/sunday-sesh/exercises', 'Exercises'],
-  ['/sunday-sesh/hyrox', 'Hyrox'],
   ['/sunday-sesh/block-rox', 'Block Rox'],
+  ['/sunday-sesh/hyrox', 'Hyrox'],
   ['/sunday-sesh/kiddos', 'Kiddos'],
 ]
 export function SeshHead({ here, t, children }) {
