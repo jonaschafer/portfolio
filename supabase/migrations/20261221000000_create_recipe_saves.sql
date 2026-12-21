@@ -22,3 +22,7 @@ alter table public.recipe_saves enable row level security;
 insert into storage.buckets (id, name, public)
 values ('recipe-thumbs', 'recipe-thumbs', true)
 on conflict (id) do nothing;
+
+-- Set when the Shortcut got a .melarecipe back and handed it to Mela on the phone,
+-- so the local review page treats it as already sent.
+alter table public.recipe_saves add column if not exists mela_at timestamptz;
