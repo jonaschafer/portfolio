@@ -11,9 +11,10 @@ import HomelabDiagram from './builds/HomelabDiagram'
 import DojoBriefExample from './builds/DojoBriefExample'
 import PlayKeyDiagram from './builds/PlayKeyDiagram'
 import TranscribeDiagram from './builds/TranscribeDiagram'
+import WorkLogDiagram from './builds/WorkLogDiagram'
 
 // Hero diagrams drawn in the page's ink, keyed by hero.src.
-const DIAGRAMS = { homelab: HomelabDiagram, 'dojo-brief': DojoBriefExample, 'play-key': PlayKeyDiagram, transcribe: TranscribeDiagram }
+const DIAGRAMS = { homelab: HomelabDiagram, 'dojo-brief': DojoBriefExample, 'play-key': PlayKeyDiagram, transcribe: TranscribeDiagram, 'work-log': WorkLogDiagram }
 
 // A build write-up on /play. One narrow column (after joshpuckett.me/bloom):
 // the name, a one-line h2 of what it does, the piece itself in a frame, then
@@ -57,7 +58,7 @@ function Media({ type, src, poster, alt, title, ink, bg, height }) {
     return (
       // Diagrams keep a readable size on phones and scroll sideways instead.
       <div className="rounded-[4px] p-[16px] md:p-[24px] overflow-x-auto" style={{ boxShadow: `inset 0 0 0 1px ${ink}26` }}>
-        <div className={src === 'homelab' || src === 'transcribe' ? 'min-w-[560px]' : ''}>
+        <div className={src === 'homelab' || src === 'transcribe' || src === 'work-log' ? 'min-w-[560px]' : ''}>
           <Diagram />
         </div>
       </div>
@@ -120,7 +121,7 @@ function CodeBlock({ text, ink }) {
   }
   return (
     <div className="relative my-[20px] rounded-[4px]" style={{ backgroundColor: `${ink}14` }}>
-      <pre className="whitespace-pre-wrap break-all py-[14px] pl-[16px] pr-[76px] font-mono text-[14px] md:text-[15px] leading-[1.5] tracking-normal">
+      <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] py-[14px] pl-[16px] pr-[76px] font-mono text-[14px] md:text-[15px] leading-[1.5] tracking-normal">
         <code>{text}</code>
       </pre>
       <button
