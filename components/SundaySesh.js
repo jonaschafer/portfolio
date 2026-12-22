@@ -6,7 +6,7 @@ import Navigation from './Navigation'
 import Footer from './Footer'
 import useRandomTheme from './useRandomTheme'
 import { generate, boardText, sundayOf, isoDay, FORMATS, isSolo } from '../lib/sesh/generate'
-import { social, nichrome, ultra, Seg, Btn, Block, SeshHead, useLiveSaves, useFaves, FavesOnly, FavedBlocks, faveCount } from './sesh/ui'
+import { social, nichrome, ultra, Seg, Btn, Block, SeshHead, useLiveSaves, useSeshLog, useFaves, FavesOnly, FavedBlocks, faveCount } from './sesh/ui'
 
 // /sunday-sesh: today's board. Sundays open on the crew board (stations, ab
 // circuit), every other day on my solo plan. Everything I rarely touch sits
@@ -36,6 +36,7 @@ export default function SundaySesh() {
   const [copied, setCopied] = useState(false)
   const [tweak, setTweak] = useState(false)
   const live = useLiveSaves()
+  const log = useSeshLog()
   const [favOnly, setFavOnly] = useState(false)
   const { faves } = useFaves()
 
@@ -84,8 +85,8 @@ export default function SundaySesh() {
   }, [day, mode, n, mins, roll, fmt, format, ran, warm, finisher, solo])
 
   const sesh = useMemo(
-    () => (day ? generate({ date: day, mode, n, minutes: mins, format: fmt, roll, warm, finisher, ran }) : null),
-    [day, mode, n, mins, fmt, roll, warm, finisher, ran, live],
+    () => (day ? generate({ date: day, mode, n, minutes: mins, format: fmt, roll, warm, finisher, ran, log }) : null),
+    [day, mode, n, mins, fmt, roll, warm, finisher, ran, live, log],
   )
 
   const switchMode = (m) => {
@@ -194,6 +195,12 @@ export default function SundaySesh() {
                 ? 'Solo, door down, no runs. Right leg first, every time.'
                 : 'No runs: the rower, plus moves everyone can do at once.'}
             </p>
+            {solo && sesh.changes?.some((c) => c.move !== 'hold') && (
+              <p className="-mt-[12px] md:-mt-[16px] mb-[24px] md:mb-[32px] max-w-[640px]">
+                <span className={`${nichrome} italic`}>From my Strava log: </span>
+                {sesh.changes.filter((c) => c.move !== 'hold').map((c) => `${c.move === 'up' ? '↑' : '↓'} ${c.name}, ${c.dose}`).join('; ')}.
+              </p>
+            )}
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-[48px] gap-y-[40px] md:gap-y-[56px]">
               {sesh.blocks.map((b) => (
                 <Block key={`${b.key}-${roll}-${n}-${mins}-${fmt}-${mode}-${ran}-${warm}-${finisher}-${isoDay(day)}`} b={b} t={t} />

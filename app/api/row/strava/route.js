@@ -15,6 +15,7 @@ import { syncActivity } from '../../../../lib/row/sync'
 import { deleteWorkout } from '../../../../lib/row/store'
 import { fetchActivity, STRENGTH_TYPES } from '../../../../lib/row/strava'
 import { matchDone } from '../../../../lib/sesh/ingest'
+import { logSession, deleteSession } from '../../../../lib/sesh/log'
 
 export const dynamic = 'force-dynamic'
 export const maxDuration = 120
@@ -39,13 +40,19 @@ export async function POST(request) {
       : syncActivity(e.object_id).then((r) => console.log('[row] synced', JSON.stringify(r)))
   waitUntil(work.catch((err) => console.error('[row] webhook', e.object_id, err)))
 
-  // Strength sessions can tick off a /sunday-sesh save.
+  // Strength sessions can tick off a /sunday-sesh save, and they feed the log
+  // that sets the next Tuesday and Thursday boards.
   if (e.aspect_type !== 'delete') {
     waitUntil(
       fetchActivity(e.object_id)
-        .then((a) => (a && STRENGTH_TYPES.includes(a.sport_type) ? matchDone(a) : null))
-        .catch((err) => console.error('[sesh] done match', e.object_id, err)),
+        .then((a) => (a && STRENGTH_TYPES.includes(a.sport_type)
+          ? Promise.all([
+              matchDone(a).catch((err) => console.error('[sesh] done match', a.id, err)),
+              logSession(a).then((r) => console.log('[sesh] log', a.id, JSON.stringify(r))),
+            ])
+          : null))
+        .catch((err) => console.error('[sesh] log', e.object_id, err)),
     )
-  }
+  } else waitUntil(deleteSession(e.object_id).catch((err) => console.error('[sesh] log delete', e.object_id, err)))
   return Response.json({ ok: true })
 }

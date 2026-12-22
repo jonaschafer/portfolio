@@ -371,6 +371,18 @@ export function SeshSearch({ value, onChange, t, placeholder }) {
 
 // Instagram saves shared from the phone (lib/sesh/ingest.js), merged into
 // SAVED_WODS once loaded. Returns how many came back, so pages can re-render.
+// Past strength sessions, for the solo boards' next doses. Empty until loaded.
+export function useSeshLog() {
+  const [log, setLog] = useState([])
+  useEffect(() => {
+    fetch('/api/sesh/log')
+      .then((r) => r.json())
+      .then((rows) => Array.isArray(rows) && setLog(rows))
+      .catch(() => {})
+  }, [])
+  return log
+}
+
 export function useLiveSaves() {
   const [live, setLive] = useState(0)
   useEffect(() => {
