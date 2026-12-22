@@ -35,7 +35,9 @@ function Phase({ phase, now }) {
                   return (
                     <li key={m} className={`${body} flex justify-between gap-[16px] border-t py-[8px] tabular-nums`} style={rule('26')}>
                       <span>{move}</span>
-                      <span className="text-right opacity-80">{dose}</span>
+                      <span className="text-right opacity-80">
+                        {dose?.startsWith('jonschafer.com/sunday-sesh') ? <a href="/sunday-sesh" className="underline underline-offset-[3px]">{dose}</a> : dose}
+                      </span>
                     </li>
                   )
                 })}

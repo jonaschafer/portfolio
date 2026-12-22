@@ -223,7 +223,7 @@ export default function DanaPlanCalendar() {
             </div>
             <div
               className={`${social} text-[16px] md:text-[17px] leading-[1.3] tracking-[0.17px] [&_strong]:font-normal [&_strong]:underline [&_strong]:underline-offset-[3px] [&_strong]:decoration-[1px] [&_br]:block [&_br]:h-[6px]`}
-              dangerouslySetInnerHTML={{ __html: formatContentHtml(modalInfo.content || '') }}
+              dangerouslySetInnerHTML={{ __html: formatContentHtml(modalInfo.content || '', modalDate) }}
             />
           </div>
         </div>

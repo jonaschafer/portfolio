@@ -31,7 +31,7 @@ function headline(day) {
   const mi = distance && String(distance).match(/[\d.]+/)?.[0]
   if (!mi) return day.title
   const lift = day.summary?.strengthOneLine
-  const liftName = !lift ? '' : lift === 'Your pick' ? 'lift' : lift.split(':')[0]
+  const liftName = !lift ? '' : lift === 'Your pick' || /^lift:/i.test(lift) ? 'lift' : lift.split(':')[0]
   return liftName ? `${mi} mi + ${liftName}` : `${mi} mi`
 }
 
@@ -51,7 +51,7 @@ function CopyButton({ dayData, copiedDay, onCopy }) {
   )
 }
 
-function DayRow({ dayData, dateLabel, isToday, pt, copiedDay, onCopy }) {
+function DayRow({ dayData, date, dateLabel, isToday, pt, copiedDay, onCopy }) {
   const [open, setOpen] = useState(false)
   const content = getDayContentWithPT(dayData.day, dayData.content, pt)
   const isRest = /^rest/i.test(dayData.title)
@@ -87,7 +87,7 @@ function DayRow({ dayData, dateLabel, isToday, pt, copiedDay, onCopy }) {
           <div className={`${open ? 'block' : 'hidden'} md:block md:col-span-8 lg:col-span-9 mt-[16px] md:mt-0`}>
             <div
               className={`${body} max-w-[720px] [&_strong]:font-normal [&_strong]:underline [&_strong]:underline-offset-[3px] [&_strong]:decoration-[1px] [&_br]:block [&_br]:h-[6px]`}
-              dangerouslySetInnerHTML={{ __html: formatContentHtml(content) }}
+              dangerouslySetInnerHTML={{ __html: formatContentHtml(content, date) }}
             />
             <div className="md:hidden mt-[14px]">
               <CopyButton dayData={dayData} copiedDay={copiedDay} onCopy={onCopy} />
@@ -197,6 +197,7 @@ export default function DanaPlanViewer() {
                 <DayRow
                   key={`${week.week}-${d.day}`}
                   dayData={d}
+                  date={date}
                   dateLabel={date ? formatShortDate(date) : ''}
                   isToday={date ? dateKey(date) === todayKey : false}
                   pt={pt}

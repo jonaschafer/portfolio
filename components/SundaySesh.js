@@ -57,7 +57,7 @@ export default function SundaySesh() {
     if (q.get('w') === '0') setWarm(false)
     if (q.get('fin') === '0') setFinisher(false)
     if (q.get('fin') === 'r') setFinisher('random')
-    if (['d', 'f', 't', 'ran', 'w', 'fin'].some((k) => q.has(k) && !(k === 't' && qm === 'weekday'))) setTweak(true)
+    if (['f', 't', 'ran', 'w', 'fin'].some((k) => q.has(k) && !(k === 't' && qm === 'weekday'))) setTweak(true)
     setDay(parseDay(q.get('d')) || (qm === 'weekday' ? today() : sundayOf()))
   }, [])
 
