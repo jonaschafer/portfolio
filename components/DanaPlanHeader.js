@@ -8,7 +8,8 @@ import { T, social, nichrome, rule, chip, pressable } from './planStyle'
 const VIEWS = [
   { slug: '', label: 'Week', view: 'cards' },
   { slug: 'calendar', label: 'Month', view: 'calendar' },
-  { slug: 'lifts', label: 'Lifts', view: 'lifts' },
+  { slug: 'fitness', label: 'Fitness', view: 'fitness' },
+  { slug: 'lifts', label: 'RPE', view: 'lifts' },
 ]
 const basePath = '/dana-plan-v2'
 
@@ -152,7 +153,7 @@ export default function DanaPlanHeader({ planData, selectedWeek, onWeekChange, c
 
       {/* Phone: views as a fixed bottom bar on the page field. */}
       <nav
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-3 border-t safe-area-pb"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 grid grid-cols-4 border-t safe-area-pb"
         style={{ backgroundColor: T.bg, color: T.ink, ...rule() }}
         aria-label="Plan views"
       >
